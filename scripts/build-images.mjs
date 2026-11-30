@@ -5,6 +5,7 @@
 //
 // Naming: an original called `<show>_<name>.<ext>` (e.g. `hamlet_standing.JPEG`)
 // becomes the photo id `<show>/<name-with-dashes>` (e.g. `hamlet/standing`).
+// A name without an underscore (e.g. `headshot.jpg`) becomes `<name>/main`.
 // Use that id as `src` in src/data/productions.ts.
 //
 // For each original this writes, per size in SIZES (long edge, px):
@@ -30,17 +31,18 @@ const force = process.argv.includes('--force')
 const isImage = (f) => /\.(jpe?g|png|tiff?|webp|heic)$/i.test(f)
 
 function idFor(file) {
+  const slug = (s) =>
+    s
+      .toLowerCase()
+      .replace(/[^a-z0-9]+/g, '-')
+      .replace(/^-|-$/g, '')
   const base = path.parse(file).name
   const sep = base.indexOf('_')
-  if (sep <= 0) {
-    throw new Error(`"${file}": originals must be named <show>_<name>, e.g. hamlet_standing.jpg`)
-  }
-  const show = base.slice(0, sep).toLowerCase()
-  const name = base
-    .slice(sep + 1)
-    .toLowerCase()
-    .replace(/[^a-z0-9]+/g, '-')
-    .replace(/^-|-$/g, '')
+  // A single-word name (e.g. headshot.jpg) becomes `<name>/main`.
+  if (sep < 0) return { show: slug(base), name: 'main', id: `${slug(base)}/main` }
+  if (sep === 0) throw new Error(`"${file}": name must not start with "_"`)
+  const show = slug(base.slice(0, sep))
+  const name = slug(base.slice(sep + 1))
   return { show, name, id: `${show}/${name}` }
 }
 

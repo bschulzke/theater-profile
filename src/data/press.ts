@@ -20,15 +20,29 @@ export const press: PressItem[] = [
     production: 'hamlet',
     label: 'Review of Hamlet',
     verified: true,
-    // Possible additions (paste exact wording from the article):
-    //   { text: '…blew me away…', about: 'shared', context: 'on the leads', placement: ['production'] },
-    //   { text: '…nail-biter…', about: 'production', placement: ['production'] },
-    //   { text: '…dark… wildly entertaining…', about: 'production', placement: ['production'] },
     quotes: [
       {
         text: "Schulzke portrays Hamlet as if he's on the brink of breaking down…",
         about: 'ben',
         placement: ['home', 'production'],
+      },
+      {
+        text: 'As Hamlet, Ophelia and Laertes, Schulzke, Simpson and Kittilstved, respectively, really blew me away.',
+        about: 'shared',
+        context: 'On the three leads',
+        placement: ['production'],
+      },
+      {
+        text: 'Seeing him and Schulzke battle it out, literally, in the final moments of the show was a real nail-biter.',
+        about: 'shared',
+        context: 'On the final duel',
+        placement: ['production'],
+      },
+      {
+        text: 'It’s dark, but with lots of humor and sword-fighting, it’s wildly entertaining.',
+        about: 'production',
+        context: 'On the production',
+        placement: ['production'],
       },
     ],
   },

@@ -64,6 +64,9 @@ img {
   color: var(--muted);
   margin-top: 0.35rem;
 }
+:global(.on-stage) .credit {
+  color: var(--stage-muted);
+}
 .credit-overlay .credit {
   position: absolute;
   right: 0.5rem;

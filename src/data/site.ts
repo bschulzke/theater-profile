@@ -26,11 +26,11 @@ export const site = {
   },
 
   /**
-   * Headshot photo id from `npm run images` (e.g. 'headshot/main'), or '' for none.
-   * TODO(Ben): add a headshot to photos-originals/ as headshot_main.jpg.
+   * Headshot photo id from `npm run images`. Shown on the homepage and resume
+   * only once `headshotCredit` is filled in (no photo appears without a credit).
    */
-  headshot: '',
-  headshotCredit: '',
+  headshot: 'headshot/main',
+  headshotCredit: '', // TODO(Ben): photographer's name
 
   /** Default description for search engines and link previews. */
   metaDescription:

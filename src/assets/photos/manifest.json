@@ -82,5 +82,26 @@
         "height": 1125
       }
     ]
+  },
+  "headshot/main": {
+    "width": 1065,
+    "height": 1600,
+    "sizes": [
+      {
+        "size": 800,
+        "width": 533,
+        "height": 800
+      },
+      {
+        "size": 1200,
+        "width": 799,
+        "height": 1200
+      },
+      {
+        "size": 2000,
+        "width": 1065,
+        "height": 1600
+      }
+    ]
   }
 }

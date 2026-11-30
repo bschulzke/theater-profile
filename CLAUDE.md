@@ -67,7 +67,11 @@ Brigham Young University — B.S. Computer Science, 2024
 ### Press
 - **Hamlet review** — Azaria Podplesky, The Spokesman-Review, Oct. 22, 2025.
   https://www.spokesman.com/stories/2025/oct/22/stage-review-shakespeare-coeur-dalene-brings-inten/
-  Pull quotes: (1) "Schulzke portrays Hamlet as if he's on the brink of breaking down…" (homepage hero + Hamlet page, in src/data/press.ts). Still to add (exact wording from the article): (2) the "blew me away" line — quote the full sentence including the other actors, or attribute as praise of the leads; (3) the final-duel "nail-biter" line (Hamlet page). Production-level praise ("dark… wildly entertaining") goes on the Hamlet page as a description of the show.
+  Pull quotes (all verified, in src/data/press.ts):
+  1. "Schulzke portrays Hamlet as if he's on the brink of breaking down…" (homepage hero + Hamlet page)
+  2. "As Hamlet, Ophelia and Laertes, Schulzke, Simpson and Kittilstved, respectively, really blew me away." (shared praise, Hamlet page)
+  3. "Seeing him and Schulzke battle it out, literally, in the final moments of the show was a real nail-biter." (shared, final duel, Hamlet page)
+  4. "It's dark, but with lots of humor and sword-fighting, it's wildly entertaining." (production-level, Hamlet page)
 - **Inlander Best of the Inland Northwest 2026** — Hamlet, 2nd place, Best Local Theater Production (readers' poll). Verified by Ben.
 - **Shrew preview** (not a review — label as preview/coverage) — Azaria Podplesky, The Spokesman-Review, Mar. 12, 2026.
   https://www.spokesman.com/stories/2026/mar/12/shakespeare-coeur-dalene-puts-a-little-twang-on-th

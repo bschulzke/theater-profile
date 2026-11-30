@@ -3,6 +3,8 @@ import { site } from '@/data/site'
 import { audio, awards, education, screen, theatre, training, vitals } from '@/data/resume'
 import { earlierWork, earlierWorkNote } from '@/data/productions'
 import { usePageMeta } from '@/lib/seo'
+import { headshot } from '@/lib/headshot'
+import ResponsivePhoto from '@/components/ResponsivePhoto.vue'
 
 usePageMeta({
   title: 'Resume',
@@ -21,7 +23,14 @@ const mediaSections = [
 <template>
   <div class="container page resume">
     <header class="head">
-      <div>
+      <ResponsivePhoto
+        v-if="headshot"
+        class="headshot"
+        :photo="headshot"
+        aspect="4 / 5"
+        sizes="9rem"
+      />
+      <div class="head-text">
         <h1>{{ site.name }}</h1>
         <p class="tagline">{{ site.tagline }} · {{ site.location }}</p>
         <ul class="vitals">
@@ -151,6 +160,13 @@ const mediaSections = [
   gap: 1.5rem;
   padding-bottom: 1.5rem;
   border-bottom: 2px solid var(--ink);
+}
+.headshot {
+  flex: none;
+  width: 9rem;
+}
+.head-text {
+  flex: 1 1 16rem;
 }
 .head h1 {
   margin-bottom: 0.1em;

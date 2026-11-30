@@ -53,7 +53,7 @@ export interface PressQuote {
    *  - 'production': about the show as a whole
    */
   about: 'ben' | 'shared' | 'production'
-  /** Required for 'shared' quotes, e.g. "on the performances of the leads". */
+  /** Shown before the credit. Required for 'shared' quotes, e.g. "On the three leads". */
   context?: string
   /** Where to use it. A quote with no placement only appears on the Press page. */
   placement?: ('home' | 'production')[]

@@ -11,9 +11,7 @@ defineProps<{ item: PressItem; quote: PressQuote; size?: 'large' | 'normal' }>()
       <p>“{{ quote.text }}”</p>
     </blockquote>
     <figcaption>
-      <span v-if="quote.about === 'shared' && quote.context" class="context">
-        {{ quote.context }} ·
-      </span>
+      <span v-if="quote.context" class="context"> {{ quote.context }} · </span>
       <span v-if="item.critic">{{ item.critic }}, </span>
       <a v-if="item.url" :href="item.url" rel="noopener" target="_blank">
         <cite>{{ item.publication }}</cite>
