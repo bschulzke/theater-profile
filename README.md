@@ -9,6 +9,7 @@ See `CLAUDE.md` for the content and design rules.
 npm install
 npm run dev        # local dev server
 npm run images     # build web photos from photos-originals/ (add -- --force to redo all)
+npm run favicons   # regenerate favicon.ico + apple-touch-icon.png from public/favicon.svg
 npm run build      # type-check + prerender every page into dist/
 npm run preview    # serve dist/ locally
 npm run lint
