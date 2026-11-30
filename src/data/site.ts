@@ -11,13 +11,8 @@ export const site = {
     production: 'hamlet',
   },
 
-  /**
-   * Public email shown on the Contact page and in the footer.
-   * Leave empty to show only the contact form.
-   * TODO(Ben): decide whether to publish an email address (a dedicated
-   * address such as a forwarding alias keeps your personal inbox private).
-   */
-  email: '',
+  /** Public email shown on the Contact page and in the footer. Leave empty to hide. */
+  email: 'ben@benschulzke.com',
 
   /**
    * Representation. Leave `name` empty to hide the agent block.

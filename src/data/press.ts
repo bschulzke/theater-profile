@@ -20,12 +20,17 @@ export const press: PressItem[] = [
     production: 'hamlet',
     label: 'Review of Hamlet',
     verified: true,
-    // TODO(Ben): paste exact wording from the article. Suggested entries:
-    //   { text: '…on the brink of breaking down…', about: 'ben', placement: ['home', 'production'] },
+    // Possible additions (paste exact wording from the article):
     //   { text: '…blew me away…', about: 'shared', context: 'on the leads', placement: ['production'] },
     //   { text: '…nail-biter…', about: 'production', placement: ['production'] },
     //   { text: '…dark… wildly entertaining…', about: 'production', placement: ['production'] },
-    quotes: [],
+    quotes: [
+      {
+        text: "Schulzke portrays Hamlet as if he's on the brink of breaking down…",
+        about: 'ben',
+        placement: ['home', 'production'],
+      },
+    ],
   },
   {
     id: 'inlander-best-of-2026',

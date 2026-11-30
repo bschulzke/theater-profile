@@ -43,7 +43,7 @@ export interface PressItem {
 export interface PressQuote {
   /**
    * VERBATIM wording from the source. Never edit, trim or "tidy" it.
-   * Use [brackets] or … only where the published text does.
+   * Mark any omitted text with … and never join separate sentences.
    */
   text: string
   /**

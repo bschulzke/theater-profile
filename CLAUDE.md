@@ -19,14 +19,14 @@ Vue SPA portfolio for a stage actor specializing in Shakespeare and classical wo
 4. **Press** — pull quotes + links; Inlander poll placement.
 5. **About** — bio (below).
 6. **Resume** — web version + downloadable PDF (`public/ben-schulzke-resume.pdf`).
-7. **Contact** — email; agent block (empty for now, easy to add later).
+7. **Contact** — email ben@benschulzke.com + Netlify contact form; agent block (empty for now, easy to add later).
 
 ## Content
 
 ### Bio (long)
 Ben Schulzke is an actor whose recent work has centered on Shakespeare. He played the title role in Shakespeare Coeur d'Alene's *Hamlet* (2025), which The Spokesman-Review praised for its intensity and which readers voted 2nd for Best Local Theater Production in The Inlander's Best of the Inland Northwest 2026 poll. He returned to the company in 2026 as Tranio in a Western-set *Taming of the Shrew*. His other stage credits include *One for the Pot* at Hale Centre Theatre, and on screen he has appeared in *The Chosen*.
 
-Ben started working on Shakespeare in high school. He competed at the Utah Shakespeare Festival and placed in both the monologue and ensemble scene categories. He has trained in voice with Trevor Manning and Kathryn Little and plays piano. Based in Carson City, Nevada, he focuses on Shakespeare and the classics and works in straight plays of every kind. He also holds a B.S. in Computer Science from Brigham Young University.
+Ben started working on Shakespeare in high school. He competed at the Utah Shakespeare Festival and placed in both the monologue and ensemble scene categories. Based in Carson City, Nevada, he focuses on Shakespeare and the classics and works in straight plays of every kind. He also holds a B.S. in Computer Science from Brigham Young University.
 
 ### Bio (short / meta description)
 Ben Schulzke is a Carson City–based actor specializing in Shakespeare and classical work, with recent credits including the title role in Hamlet and Tranio in The Taming of the Shrew with Shakespeare Coeur d'Alene.
@@ -67,7 +67,7 @@ Brigham Young University — B.S. Computer Science, 2024
 ### Press
 - **Hamlet review** — Azaria Podplesky, The Spokesman-Review, Oct. 22, 2025.
   https://www.spokesman.com/stories/2025/oct/22/stage-review-shakespeare-coeur-dalene-brings-inten/
-  Pull quotes: TODO(Ben) — paste exact wording from the article. Priority: (1) the "on the brink of breaking down" line (homepage hero); (2) the "blew me away" line — quote the full sentence including the other actors, or attribute as praise of the leads; (3) the final-duel "nail-biter" line (Hamlet page). Production-level praise ("dark… wildly entertaining") goes on the Hamlet page as a description of the show.
+  Pull quotes: (1) "Schulzke portrays Hamlet as if he's on the brink of breaking down…" (homepage hero + Hamlet page, in src/data/press.ts). Still to add (exact wording from the article): (2) the "blew me away" line — quote the full sentence including the other actors, or attribute as praise of the leads; (3) the final-duel "nail-biter" line (Hamlet page). Production-level praise ("dark… wildly entertaining") goes on the Hamlet page as a description of the show.
 - **Inlander Best of the Inland Northwest 2026** — Hamlet, 2nd place, Best Local Theater Production (readers' poll). Verified by Ben.
 - **Shrew preview** (not a review — label as preview/coverage) — Azaria Podplesky, The Spokesman-Review, Mar. 12, 2026.
   https://www.spokesman.com/stories/2026/mar/12/shakespeare-coeur-dalene-puts-a-little-twang-on-th
