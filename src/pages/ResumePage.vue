@@ -1,16 +1,21 @@
 <script setup lang="ts">
 import { site } from '@/data/site'
-import { awards, education, screen, skills, theatre, training, vitals } from '@/data/resume'
+import { audio, awards, education, screen, theatre, training, vitals } from '@/data/resume'
 import { earlierWork, earlierWorkNote } from '@/data/productions'
 import { usePageMeta } from '@/lib/seo'
 
 usePageMeta({
   title: 'Resume',
   description:
-    "Acting resume for Ben Schulzke: Shakespeare Coeur d'Alene (Hamlet, Tranio), Hale Centre Theatre, The Chosen; training, skills and awards.",
+    "Acting resume for Ben Schulzke: Shakespeare Coeur d'Alene (Hamlet, Tranio), Hale Centre Theatre, The Chosen; training and awards.",
 })
 
 const hasPdf = __HAS_RESUME_PDF__
+
+const mediaSections = [
+  { id: 'screen', heading: 'Film / Television', rows: screen },
+  { id: 'audio', heading: 'Voice / Audio Drama', rows: audio },
+].filter((s) => s.rows.length)
 </script>
 
 <template>
@@ -61,8 +66,12 @@ const hasPdf = __HAS_RESUME_PDF__
       </div>
     </section>
 
-    <section aria-labelledby="screen-heading">
-      <h2 id="screen-heading">Film / Television</h2>
+    <section
+      v-for="group in mediaSections"
+      :key="group.id"
+      :aria-labelledby="`${group.id}-heading`"
+    >
+      <h2 :id="`${group.id}-heading`">{{ group.heading }}</h2>
       <div class="table-wrap">
         <table>
           <thead>
@@ -74,7 +83,7 @@ const hasPdf = __HAS_RESUME_PDF__
             </tr>
           </thead>
           <tbody>
-            <tr v-for="r in screen" :key="r.production">
+            <tr v-for="r in group.rows" :key="r.production">
               <td class="role">{{ r.role }}</td>
               <td>
                 <cite>{{ r.production }}</cite>
@@ -105,13 +114,6 @@ const hasPdf = __HAS_RESUME_PDF__
           <li v-for="t in training" :key="t.area">
             <span class="role">{{ t.area }}</span> — {{ t.detail }}
           </li>
-        </ul>
-      </section>
-
-      <section aria-labelledby="skills-heading">
-        <h2 id="skills-heading">Special Skills</h2>
-        <ul class="plain">
-          <li v-for="s in skills" :key="s">{{ s }}</li>
         </ul>
       </section>
 

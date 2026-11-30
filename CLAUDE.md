@@ -44,8 +44,12 @@ Height 5'10" · Eyes Brown · Hair Brown
 ### Film / TV
 | Role | Production | Company | Year |
 |---|---|---|---|
-| Lennox | Celestial Horizons | Celestial Horizons | 2021 | ← TODO(Ben): confirm stage or screen |
 | Supporting | The Chosen | VidAngel Studios | 2020 |
+
+### Voice / Audio Drama
+| Role | Production | Year |
+|---|---|---|
+| Lennox | Celestial Horizons (podcast / audio drama; voice role) | 2021 |
 
 ### Earlier Work (Pleasant Grove High School)
 John Proctor, *The Crucible* (2017) · Puck, *A Midsummer Night's Dream* (2016) · Everyman, *Everyman* (2015)
@@ -53,8 +57,9 @@ John Proctor, *The Crucible* (2017) · Puck, *A Midsummer Night's Dream* (2016) 
 ### Awards (Utah Shakespeare Festival high school competition)
 2017 3rd Place Monologues · 2015 2nd Place Ensemble Scene · 2014 1st Place Sweepstakes · 2013 1st Place Sweepstakes · 2013 3rd Place Ensemble Scene
 
-### Training & Skills
-Voice — Trevor Manning (1 yr), Kathryn Little (6 mo) · Piano — 3 yrs · Stage combat ← TODO(Ben): confirm/add other special skills
+### Training
+Stage combat (rapier) — Brian Rempel and Sarah Davies, Spokane Combat Core.
+The resume has no Special Skills section and does not list voice training or piano.
 
 ### Education
 Brigham Young University — B.S. Computer Science, 2024
@@ -63,13 +68,13 @@ Brigham Young University — B.S. Computer Science, 2024
 - **Hamlet review** — Azaria Podplesky, The Spokesman-Review, Oct. 22, 2025.
   https://www.spokesman.com/stories/2025/oct/22/stage-review-shakespeare-coeur-dalene-brings-inten/
   Pull quotes: TODO(Ben) — paste exact wording from the article. Priority: (1) the "on the brink of breaking down" line (homepage hero); (2) the "blew me away" line — quote the full sentence including the other actors, or attribute as praise of the leads; (3) the final-duel "nail-biter" line (Hamlet page). Production-level praise ("dark… wildly entertaining") goes on the Hamlet page as a description of the show.
-- **Inlander Best of the Inland Northwest 2026** — Hamlet, 2nd place, Best Local Theater Production (readers' poll). TODO(Ben): verify on inlander.com before publishing.
+- **Inlander Best of the Inland Northwest 2026** — Hamlet, 2nd place, Best Local Theater Production (readers' poll). Verified by Ben.
 - **Shrew preview** (not a review — label as preview/coverage) — Azaria Podplesky, The Spokesman-Review, Mar. 12, 2026.
   https://www.spokesman.com/stories/2026/mar/12/shakespeare-coeur-dalene-puts-a-little-twang-on-th
 - **Director quote on Tranio** — TODO: pending from Mary Bowers. Attribute as "Mary Bowers, Director, Shakespeare Coeur d'Alene".
 
 ### Production notes
-- Hamlet: modern-dress adaptation; Shakespeare's text unchanged. Photo credit: Jack Wade (TODO: confirm all photos + permission).
+- Hamlet: modern-dress adaptation; Shakespeare's text unchanged. Photo credit: Jack Wade (the credit The Inlander used for the same photos).
 - Taming of the Shrew: set in the Old West — cowboy boots, fringe, Southern accents. Kroc Center, Coeur d'Alene, March 2026. Photo credit TODO.
 
 ### Video

@@ -8,7 +8,7 @@ import PressQuote from '@/components/PressQuote.vue'
 usePageMeta({
   title: 'Press',
   description:
-    "Reviews and press coverage of Ben Schulzke's Shakespeare work, including The Spokesman-Review on Hamlet.",
+    "Reviews and press coverage of Ben Schulzke's Shakespeare work, including The Spokesman-Review on Hamlet and The Inlander's Best of the Inland Northwest 2026 readers' poll.",
 })
 
 const items = [...publishedPress].sort((a, b) => b.date.localeCompare(a.date))

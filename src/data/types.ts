@@ -23,7 +23,7 @@ export interface PressItem {
   publication: string
   /** Critic / writer. Omit for polls and awards. */
   critic?: string
-  /** ISO date, e.g. '2025-10-22'. */
+  /** ISO date, e.g. '2025-10-22'; '2025-10' or '2025' if the exact day isn't known. */
   date: string
   url?: string
   /** Production slug (from productions.ts) this item is about. */

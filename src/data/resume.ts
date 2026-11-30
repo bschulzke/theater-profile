@@ -33,9 +33,17 @@ export const theatre = [
 ]
 
 export const screen = [
-  // TODO(Ben): confirm whether Celestial Horizons was stage or screen.
-  { role: 'Lennox', production: 'Celestial Horizons', company: 'Celestial Horizons', year: 2021 },
   { role: 'Supporting', production: 'The Chosen', company: 'VidAngel Studios', year: 2020 },
+]
+
+/** Voice work: podcasts, audio dramas, voiceover. */
+export const audio = [
+  {
+    role: 'Lennox',
+    production: 'Celestial Horizons',
+    company: '', // optional: producer / podcast network
+    year: 2021,
+  },
 ]
 
 export const awards = {
@@ -49,10 +57,9 @@ export const awards = {
   ],
 }
 
-export const training = [{ area: 'Voice', detail: 'Trevor Manning (1 yr), Kathryn Little (6 mo)' }]
-
-// TODO(Ben): confirm stage combat and add any other special skills.
-export const skills = ['Piano (3 yrs)']
+export const training = [
+  { area: 'Stage combat (rapier)', detail: 'Brian Rempel and Sarah Davies, Spokane Combat Core' },
+]
 
 export const education = [
   { school: 'Brigham Young University', degree: 'B.S. Computer Science', year: 2024 },

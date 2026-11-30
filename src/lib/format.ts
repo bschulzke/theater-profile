@@ -1,11 +1,14 @@
-/** '2025-10-22' → 'Oct 22, 2025' (UTC, so prerendered and client output match). */
+/**
+ * '2025-10-22' → 'Oct 22, 2025', '2025-10' → 'Oct 2025', '2025' → '2025'.
+ * Uses UTC so prerendered and client output match.
+ */
 export function formatDate(iso: string) {
-  return new Date(iso + 'T00:00:00Z').toLocaleDateString('en-US', {
-    year: 'numeric',
-    month: 'short',
-    day: 'numeric',
-    timeZone: 'UTC',
-  })
+  const [year, month, day] = iso.split('-')
+  if (!month) return year ?? iso
+  return new Date(Date.UTC(Number(year), Number(month) - 1, Number(day ?? 1))).toLocaleDateString(
+    'en-US',
+    { year: 'numeric', month: 'short', day: day ? 'numeric' : undefined, timeZone: 'UTC' },
+  )
 }
 
 /** Split text into runs, marking any of `titles` for italics. */

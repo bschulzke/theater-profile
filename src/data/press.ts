@@ -31,13 +31,12 @@ export const press: PressItem[] = [
     id: 'inlander-best-of-2026',
     kind: 'award',
     publication: 'The Inlander',
-    date: '2026-01-01', // TODO(Ben): exact publication date
-    url: '', // TODO(Ben): link to the results page
+    date: '2026', // TODO(Ben): optional, the exact date ('2026-MM-DD') if you have it
+    url: '', // TODO(Ben): optional, link to the results page
     production: 'hamlet',
     label: 'Best of the Inland Northwest 2026 (readers’ poll)',
     detail: 'Hamlet: 2nd place, Best Local Theater Production',
-    // TODO(Ben): verify on inlander.com, then set to true.
-    verified: false,
+    verified: true,
     quotes: [],
   },
   {

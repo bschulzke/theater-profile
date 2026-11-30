@@ -6,7 +6,7 @@
 
 import type { EarlierWork, Production } from './types'
 
-// TODO(Ben): confirm Jack Wade took all Hamlet photos and that we have permission.
+// Same credit The Inlander used for these photos.
 const HAMLET_CREDIT = 'Jack Wade'
 
 export const productions: Production[] = [
