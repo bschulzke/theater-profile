@@ -40,8 +40,8 @@ export const screen = [
 export const audio = [
   {
     role: 'Lennox',
-    production: 'Celestial Horizons',
-    company: '', // optional: producer / podcast network
+    production: 'Celestial Horizons (audio drama)',
+    company: 'Celestial Horizons',
     year: 2021,
   },
 ]
