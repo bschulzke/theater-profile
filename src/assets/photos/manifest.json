@@ -1,0 +1,86 @@
+{
+  "hamlet/disgusted": {
+    "width": 3840,
+    "height": 2160,
+    "sizes": [
+      {
+        "size": 800,
+        "width": 800,
+        "height": 450
+      },
+      {
+        "size": 1200,
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "size": 2000,
+        "width": 2000,
+        "height": 1125
+      }
+    ]
+  },
+  "hamlet/shouting-at-gertrude": {
+    "width": 3840,
+    "height": 2160,
+    "sizes": [
+      {
+        "size": 800,
+        "width": 800,
+        "height": 450
+      },
+      {
+        "size": 1200,
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "size": 2000,
+        "width": 2000,
+        "height": 1125
+      }
+    ]
+  },
+  "hamlet/standing": {
+    "width": 3840,
+    "height": 2160,
+    "sizes": [
+      {
+        "size": 800,
+        "width": 800,
+        "height": 450
+      },
+      {
+        "size": 1200,
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "size": 2000,
+        "width": 2000,
+        "height": 1125
+      }
+    ]
+  },
+  "hamlet/what-a-piece-of-work-is-man": {
+    "width": 3840,
+    "height": 2160,
+    "sizes": [
+      {
+        "size": 800,
+        "width": 800,
+        "height": 450
+      },
+      {
+        "size": 1200,
+        "width": 1200,
+        "height": 675
+      },
+      {
+        "size": 2000,
+        "width": 2000,
+        "height": 1125
+      }
+    ]
+  }
+}

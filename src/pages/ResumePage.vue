@@ -1,0 +1,259 @@
+<script setup lang="ts">
+import { site } from '@/data/site'
+import { awards, education, screen, skills, theatre, training, vitals } from '@/data/resume'
+import { earlierWork, earlierWorkNote } from '@/data/productions'
+import { usePageMeta } from '@/lib/seo'
+
+usePageMeta({
+  title: 'Resume',
+  description:
+    "Acting resume for Ben Schulzke: Shakespeare Coeur d'Alene (Hamlet, Tranio), Hale Centre Theatre, The Chosen; training, skills and awards.",
+})
+
+const hasPdf = __HAS_RESUME_PDF__
+</script>
+
+<template>
+  <div class="container page resume">
+    <header class="head">
+      <div>
+        <h1>{{ site.name }}</h1>
+        <p class="tagline">{{ site.tagline }} · {{ site.location }}</p>
+        <ul class="vitals">
+          <li v-for="v in vitals" :key="v.label">
+            <span class="label">{{ v.label }}</span> {{ v.value }}
+          </li>
+        </ul>
+      </div>
+      <a v-if="hasPdf" class="button button--solid" :href="site.resumePdf" download>
+        Download PDF
+      </a>
+    </header>
+
+    <section aria-labelledby="theatre-heading">
+      <h2 id="theatre-heading">Theatre</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Role</th>
+              <th scope="col">Production</th>
+              <th scope="col">Company</th>
+              <th scope="col">Director</th>
+              <th scope="col">Year</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="r in theatre" :key="r.production">
+              <td class="role">{{ r.role }}</td>
+              <td>
+                <RouterLink v-if="r.slug" :to="`/productions/${r.slug}`">
+                  <cite>{{ r.production }}</cite>
+                </RouterLink>
+                <cite v-else>{{ r.production }}</cite>
+              </td>
+              <td>{{ r.company }}</td>
+              <td>{{ r.director }}</td>
+              <td>{{ r.year }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="screen-heading">
+      <h2 id="screen-heading">Film / Television</h2>
+      <div class="table-wrap">
+        <table>
+          <thead>
+            <tr>
+              <th scope="col">Role</th>
+              <th scope="col">Production</th>
+              <th scope="col">Company</th>
+              <th scope="col">Year</th>
+            </tr>
+          </thead>
+          <tbody>
+            <tr v-for="r in screen" :key="r.production">
+              <td class="role">{{ r.role }}</td>
+              <td>
+                <cite>{{ r.production }}</cite>
+              </td>
+              <td>{{ r.company }}</td>
+              <td>{{ r.year }}</td>
+            </tr>
+          </tbody>
+        </table>
+      </div>
+    </section>
+
+    <section aria-labelledby="earlier-heading">
+      <h2 id="earlier-heading">Educational Theatre</h2>
+      <p class="sub">{{ earlierWorkNote }}</p>
+      <ul class="plain">
+        <li v-for="w in earlierWork" :key="w.title">
+          <span class="role">{{ w.role }}</span
+          >, <cite>{{ w.title }}</cite> ({{ w.year }})
+        </li>
+      </ul>
+    </section>
+
+    <div class="cols">
+      <section aria-labelledby="training-heading">
+        <h2 id="training-heading">Training</h2>
+        <ul class="plain">
+          <li v-for="t in training" :key="t.area">
+            <span class="role">{{ t.area }}</span> — {{ t.detail }}
+          </li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="skills-heading">
+        <h2 id="skills-heading">Special Skills</h2>
+        <ul class="plain">
+          <li v-for="s in skills" :key="s">{{ s }}</li>
+        </ul>
+      </section>
+
+      <section aria-labelledby="education-heading">
+        <h2 id="education-heading">Education</h2>
+        <ul class="plain">
+          <li v-for="e in education" :key="e.school">
+            <span class="role">{{ e.school }}</span> — {{ e.degree }}, {{ e.year }}
+          </li>
+        </ul>
+      </section>
+    </div>
+
+    <section aria-labelledby="awards-heading">
+      <h2 id="awards-heading">Awards</h2>
+      <p class="sub">{{ awards.heading }}</p>
+      <ul class="plain">
+        <li v-for="a in awards.items" :key="`${a.year}-${a.award}`">
+          <span class="year">{{ a.year }}</span> {{ a.award }}
+        </li>
+      </ul>
+    </section>
+  </div>
+</template>
+
+<style scoped>
+.resume {
+  max-width: 60rem;
+}
+.head {
+  display: flex;
+  flex-wrap: wrap;
+  justify-content: space-between;
+  align-items: flex-end;
+  gap: 1.5rem;
+  padding-bottom: 1.5rem;
+  border-bottom: 2px solid var(--ink);
+}
+.head h1 {
+  margin-bottom: 0.1em;
+}
+.tagline {
+  color: var(--muted);
+  margin-bottom: 0.5rem;
+}
+.vitals {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.25rem 1.5rem;
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.label {
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.14em;
+  text-transform: uppercase;
+  color: var(--muted);
+  margin-right: 0.25rem;
+}
+section {
+  margin-top: 2.25rem;
+}
+h2 {
+  font-size: 1.6rem;
+  margin-bottom: 0.6rem;
+}
+.sub {
+  color: var(--muted);
+  margin: -0.4rem 0 0.5rem;
+}
+.table-wrap {
+  overflow-x: auto;
+}
+table {
+  width: 100%;
+  border-collapse: collapse;
+  font-size: 0.9875rem;
+}
+th {
+  text-align: left;
+  font-size: 0.75rem;
+  font-weight: 600;
+  letter-spacing: 0.12em;
+  text-transform: uppercase;
+  color: var(--muted);
+  padding: 0 1rem 0.4rem 0;
+  border-bottom: 1px solid var(--rule);
+}
+td {
+  padding: 0.6rem 1rem 0.6rem 0;
+  border-bottom: 1px solid var(--rule);
+  vertical-align: top;
+}
+.role {
+  font-weight: 600;
+}
+cite {
+  font-style: italic;
+}
+.plain {
+  margin: 0;
+  padding: 0;
+  list-style: none;
+}
+.plain li {
+  padding: 0.2rem 0;
+}
+.year {
+  display: inline-block;
+  min-width: 3.25rem;
+  color: var(--muted);
+  font-variant-numeric: tabular-nums;
+}
+.cols {
+  display: grid;
+  grid-template-columns: repeat(auto-fit, minmax(min(100%, 16rem), 1fr));
+  gap: 0 2.5rem;
+}
+
+/* Narrow screens: each table row becomes a stacked block. */
+@media (max-width: 40rem) {
+  thead {
+    display: none;
+  }
+  table,
+  tbody,
+  tr,
+  td {
+    display: block;
+  }
+  tr {
+    padding: 0.75rem 0;
+    border-bottom: 1px solid var(--rule);
+  }
+  td {
+    border: 0;
+    padding: 0;
+  }
+  td:empty {
+    display: none;
+  }
+}
+</style>
