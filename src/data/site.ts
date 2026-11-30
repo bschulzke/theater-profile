@@ -26,11 +26,11 @@ export const site = {
   },
 
   /**
-   * Headshot photo id from `npm run images`. Shown on the homepage and resume
+   * Headshot photo id from `npm run images`. Shown on the About and Resume pages
    * only once `headshotCredit` is filled in (no photo appears without a credit).
    */
   headshot: 'headshot/main',
-  headshotCredit: '', // TODO(Ben): photographer's name
+  headshotCredit: 'Kiana Bates',
 
   /** Default description for search engines and link previews. */
   metaDescription:

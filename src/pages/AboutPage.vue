@@ -1,14 +1,13 @@
 <script setup lang="ts">
 import { bio } from '@/data/bio'
-import { productions } from '@/data/productions'
 import { usePageMeta } from '@/lib/seo'
 import { italicize } from '@/lib/format'
+import { headshot } from '@/lib/headshot'
 import ResponsivePhoto from '@/components/ResponsivePhoto.vue'
 
 usePageMeta({ title: 'About' })
 
 const paragraphs = bio.long.map((p) => italicize(p, bio.italicize))
-const portrait = productions[0]?.photos.find((p) => p.src === 'hamlet/what-a-piece-of-work-is-man')
 </script>
 
 <template>
@@ -29,11 +28,11 @@ const portrait = productions[0]?.photos.find((p) => p.src === 'hamlet/what-a-pie
       </p>
     </div>
     <ResponsivePhoto
-      v-if="portrait"
+      v-if="headshot"
       class="portrait"
-      :photo="portrait"
-      aspect="4 / 5"
+      :photo="headshot"
       sizes="(min-width: 56rem) 26rem, 92vw"
+      eager
     />
   </div>
 </template>

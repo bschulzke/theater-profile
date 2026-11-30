@@ -6,7 +6,6 @@ import { usePageMeta } from '@/lib/seo'
 import ResponsivePhoto from '@/components/ResponsivePhoto.vue'
 import ProductionCard from '@/components/ProductionCard.vue'
 import PressQuote from '@/components/PressQuote.vue'
-import { headshot } from '@/lib/headshot'
 import type { Photo } from '@/data/types'
 
 usePageMeta({})
@@ -32,21 +31,9 @@ const review = pressFor(hamlet.slug).find((p) => p.kind === 'review')
       />
     </div>
     <div class="hero-text">
-      <div class="identity">
-        <ResponsivePhoto
-          v-if="headshot"
-          class="headshot"
-          :photo="headshot"
-          aspect="4 / 5"
-          sizes="7rem"
-          eager
-        />
-        <div>
-          <h1>{{ site.name }}</h1>
-          <p class="tagline">{{ site.tagline }}</p>
-          <p class="location">{{ site.location }}</p>
-        </div>
-      </div>
+      <h1>{{ site.name }}</h1>
+      <p class="tagline">{{ site.tagline }}</p>
+      <p class="location">{{ site.location }}</p>
       <p class="credit-line">
         <RouterLink :to="`/productions/${hamlet.slug}`">{{ site.headlineCredit.text }}</RouterLink>
       </p>
@@ -90,19 +77,6 @@ const review = pressFor(hamlet.slug).find((p) => p.kind === 'review')
 .hero-text {
   padding: 2rem var(--gutter) 3rem;
 }
-.identity {
-  display: flex;
-  align-items: center;
-  gap: 1.25rem;
-  margin-bottom: 1.5rem;
-}
-.headshot {
-  flex: none;
-  width: clamp(5.5rem, 9vw, 7rem);
-}
-.headshot :deep(.credit) {
-  font-size: 0.6875rem;
-}
 h1 {
   font-size: clamp(3rem, 7vw, 5.5rem);
   margin-bottom: 0.15em;
@@ -116,7 +90,7 @@ h1 {
 }
 .location {
   color: var(--stage-muted);
-  margin-bottom: 0;
+  margin-bottom: 1.5rem;
 }
 .credit-line {
   font-family: var(--serif);
