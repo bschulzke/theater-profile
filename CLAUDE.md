@@ -5,9 +5,11 @@ Vue SPA portfolio for a stage actor specializing in Shakespeare and classical wo
 Stack: Vue 3 + vue-router, prerendered with vite-ssg (one static HTML file per page), deployed on Netlify (`netlify.toml`). See README.md for commands.
 
 ## Git workflow
-- **Never commit directly to `main`.** Every push to `main` (GitHub) triggers a Netlify production build, and builds use up Netlify credits.
-- Do all work on a feature branch (e.g. `feature/<topic>`, `fix/<topic>`), batching related changes there. Commit to the branch as often as useful.
-- Merge into `main` and push only after Ben explicitly approves, so each approved batch deploys in one build.
+- **`main` is what's live; `development` is the next release.** Every push to `main` triggers a Netlify production build, and builds use up Netlify credits. Netlify doesn't build `development`, so pushing it costs nothing.
+- **Never commit directly to `main`.** Work on `development`. Small fixes (typos, captions, data tweaks) are committed straight to `development`. Larger or experimental work (a new page, a redesign) goes on a feature branch off `development` (e.g. `feature/<topic>`) and is merged back into `development` when done.
+- Push `development` to GitHub freely as a backup. Check changes locally with `npm run build` + `npm run preview`.
+- **Release only when Ben explicitly approves:** `git switch main && git merge --ff-only development && git push`, then switch back to `development`. Fast-forward only, so `main` never gets commits that `development` lacks and nothing ever needs merging back.
+- Urgent live fix: commit it to `development` and release. Only if `development` holds unapproved work, branch the fix off `main`, release it, then merge `main` into `development`.
 - Don't open pull requests unless Ben asks, because Netlify may build a Deploy Preview for each PR update.
 
 ## Principles

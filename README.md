@@ -60,3 +60,13 @@ directory. The site's address lives in one place, `siteUrl` in
 all come from it, so update it if the domain changes.
 The contact form uses Netlify Forms; submissions appear under **Forms** in the
 Netlify dashboard (turn on email notifications there).
+
+Netlify builds and publishes every push to `main`. Day-to-day work happens on
+`development` (not built), and a release fast-forwards `main` to it:
+
+```sh
+git switch main && git merge --ff-only development && git push
+git switch development
+```
+
+See "Git workflow" in `CLAUDE.md` for the full rules.
