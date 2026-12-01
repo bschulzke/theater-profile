@@ -1,5 +1,7 @@
 // Site-wide details: name, tagline, contact, agent.
 
+import type { Photo } from './types'
+
 export const site = {
   name: 'Ben Schulzke',
   tagline: 'Actor · Shakespeare & Classical',
@@ -55,4 +57,12 @@ export const site = {
   },
 
   resumePdf: '/ben-schulzke-resume.pdf',
+
+  /** Background photo on the "page not found" (404) page. */
+  notFoundPhoto: {
+    src: '404/main',
+    alt: 'An actor, seen from behind on an empty stage, raises a hand toward the stage lights.',
+    credit: 'Jack Wade',
+    focus: '52% 45%',
+  } as Photo,
 }

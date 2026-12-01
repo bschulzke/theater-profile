@@ -8,6 +8,7 @@ import type { EarlierWork, Production } from './types'
 
 // Same credit The Inlander used for these photos.
 const HAMLET_CREDIT = 'Jack Wade'
+const SHREW_CREDIT = 'Jack Wade'
 
 export const productions: Production[] = [
   {
@@ -16,7 +17,7 @@ export const productions: Production[] = [
     role: 'Hamlet',
     company: "Shakespeare Coeur d'Alene",
     year: 2025,
-    director: 'Mary T. Bowers',
+    director: 'Mary Bowers',
     summary: "Title role in a modern-dress Hamlet with Shakespeare's text unchanged.",
     concept: ["A modern-dress adaptation, with Shakespeare's text unchanged."],
     metaDescription:
@@ -49,6 +50,19 @@ export const productions: Production[] = [
         credit: HAMLET_CREDIT,
         focus: '45% 40%',
       },
+      {
+        src: 'hamlet/huddle',
+        alt: 'Hamlet, in a dark jacket, stands between two armed guards in tactical gear and a friend in a tan coat, a hand on each side.',
+        credit: HAMLET_CREDIT,
+        focus: '55% 40%',
+      },
+      {
+        src: 'hamlet/prayer-scene',
+        alt: 'Hamlet raises a clenched fist behind Claudius, who kneels in prayer with his face in his hands.',
+        caption: 'The prayer scene',
+        credit: HAMLET_CREDIT,
+        focus: '50% 40%',
+      },
     ],
   },
   {
@@ -64,8 +78,28 @@ export const productions: Production[] = [
     concept: ['Set in the Old West, with cowboy boots, fringe and Southern accents.'],
     metaDescription:
       "Ben Schulzke as Tranio in Shakespeare Coeur d'Alene's Western-set Taming of the Shrew (2026).",
-    // TODO(Ben): add Shrew photos (shrew_<name>.jpg) and their photographer credit.
-    photos: [],
+    photos: [
+      {
+        src: 'shrew/tranio',
+        alt: 'Ben Schulzke as Tranio, in a wide-brimmed hat and tweed vest, grins and taps a finger to his head.',
+        credit: SHREW_CREDIT,
+        featured: true,
+        focus: '60% 35%',
+      },
+      {
+        src: 'shrew/tranio-lucentio',
+        alt: 'Tranio, in a tweed vest and hat, and Lucentio, in a long dark coat and bowler hat, grin at each other.',
+        caption: 'Tranio and Lucentio',
+        credit: SHREW_CREDIT,
+        focus: '50% 35%',
+      },
+      {
+        src: 'shrew/cast',
+        alt: 'Cast members in Western costume: a man in a top hat and red vest holds a startled young woman in a white dress while three others look on.',
+        credit: SHREW_CREDIT,
+        focus: '45% 40%',
+      },
+    ],
   },
 ]
 

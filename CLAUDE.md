@@ -22,7 +22,8 @@ Stack: Vue 3 + vue-router, prerendered with vite-ssg (one static HTML file per p
 4. **Press** — every published item, newest first (undated statements first): the Mary Bowers testimonial, the Shrew preview, the Inlander poll placement, the Hamlet review with its pull quotes.
 5. **About** — long bio, then the first sentence of Mary Bowers's quote (cut after "…clever and cunning Tranio…") with the accent left rule, then Resume/Contact buttons. Headshot alongside.
 6. **Resume** — web version with headshot, vitals and a Downloads block (`#downloads`): headshot JPG, plus the PDF (`public/ben-schulzke-resume.pdf`) once that file exists.
-7. **Contact** — email ben@benschulzke.com as a mailto link (also in the footer on every page), a Netlify Forms contact form, and an agent block (hidden while empty).
+7. **404** — full-bleed stage photo (`notFoundPhoto` in `src/data/site.ts`, credited "Photo: Jack Wade") behind "This page has exited, pursued." and a link home.
+8. **Contact** — email ben@benschulzke.com as a mailto link (also in the footer on every page), a Netlify Forms contact form, and an agent block (hidden while empty).
 
 ## Content
 
@@ -80,8 +81,8 @@ Ben Schulzke is a Carson City–based actor specializing in Shakespeare and clas
   Full text on the Press page; sentences 2–3 on the Shrew page; sentence 1 cut after "clever and cunning Tranio…" on the About page.
 
 ### Productions — `src/data/productions.ts`
-- **Hamlet** (2025): "A modern-dress adaptation, with Shakespeare's text unchanged." Four photos, all credited "Photo: Jack Wade" (stills from his production video).
-- **The Taming of the Shrew** (2026), billed as "The Tamin’ of the Shrew"; Kroc Center, Coeur d'Alene · March 2026: "Set in the Old West, with cowboy boots, fringe and Southern accents." TODO(Ben): photos and their photographer credit.
+- **Hamlet** (2025): "A modern-dress adaptation, with Shakespeare's text unchanged." Six photos (disgusted close-up [featured], shouting at Gertrude, "What a piece of work is a man", standing, huddle, prayer scene), all credited "Photo: Jack Wade" (stills from his production video).
+- **The Taming of the Shrew** (2026), billed as "The Tamin’ of the Shrew"; Kroc Center, Coeur d'Alene · March 2026: "Set in the Old West, with cowboy boots, fringe and Southern accents." Three photos (Tranio [featured], Tranio and Lucentio, cast), credited "Photo: Jack Wade".
 
 ### Headshot
 `photos-originals/headshot.JPG` → photo id `headshot/main`, credited "Photo: Kiana Bates". Used on the homepage (below the hero), About and Resume, and as the download on the Resume page.
