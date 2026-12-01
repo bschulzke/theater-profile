@@ -1,10 +1,11 @@
-# Cloudflare Pages response headers. Copied into dist/ by the build.
+# Cloudflare Workers (static assets) response headers. Copied into dist/ by the build.
 # Every matching rule applies, so /assets/* gets both blocks.
 
 # Security headers for every response.
 /*
   X-Content-Type-Options: nosniff
   Referrer-Policy: strict-origin-when-cross-origin
+  Strict-Transport-Security: max-age=31536000
 
 # Hashed build assets never change, so let browsers cache them for a year.
 /assets/*

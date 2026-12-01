@@ -70,11 +70,14 @@ Settings → Build):
 
 - Node version: Cloudflare reads `.node-version` (24).
 - Headers: `public/_headers` is copied into `dist/` and sets the security
-  headers on every response, plus a one-year immutable `Cache-Control` on
+  headers (including HSTS) on every response, plus a one-year immutable `Cache-Control` on
   `/assets/*` (hashed filenames, so safe to cache forever).
 - 404s: the build writes `dist/404.html`, and `not_found_handling: "404-page"`
   in `wrangler.jsonc` serves it, with a 404 status, for any unknown URL.
 - Check the config locally: `npm run build && npx wrangler deploy --dry-run`.
+- Wrangler is a devDependency, locked in `package-lock.json`, so builds and
+  `npx wrangler` use that version rather than downloading the latest. Update
+  it deliberately with `npm install -D wrangler@latest`.
 - Contact: there is no form; the Contact page and the footer show
   ben@benschulzke.com as a mailto link.
 - The site's address lives in one place, `siteUrl` in `src/data/site.ts`;
