@@ -15,7 +15,7 @@ export interface Video {
 
 export const videos: Video[] = [
   {
-    title: '“To be, or not to be”',
+    title: '“To be, or not to be” — Hamlet, Act 3, Scene 1',
     source: "Hamlet · Shakespeare Coeur d'Alene, 2025",
     embedUrl: 'https://www.youtube-nocookie.com/embed/FZCq1E7NYBs',
   },
