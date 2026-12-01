@@ -17,8 +17,7 @@ export const videos: Video[] = [
   {
     title: '“To be, or not to be”',
     source: "Hamlet · Shakespeare Coeur d'Alene, 2025",
-    embedUrl: '', // TODO: pending permission to use the production recording
-    pendingNote: 'Clip from the production recording, coming soon.',
+    embedUrl: 'https://www.youtube-nocookie.com/embed/FZCq1E7NYBs',
   },
   {
     title: 'Contemporary monologue',
