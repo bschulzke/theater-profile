@@ -78,7 +78,7 @@ export const press: PressItem[] = [
     kind: 'statement',
     critic: 'Mary Bowers',
     role: 'Artistic Director',
-    organization: "Shakespeare Coeur d'Alene",
+    organization: 'Shakespeare Coeur d’Alene',
     production: 'taming-of-the-shrew',
     label: 'On Tranio in The Taming of the Shrew',
     verified: true, // approved for use by Mary Bowers

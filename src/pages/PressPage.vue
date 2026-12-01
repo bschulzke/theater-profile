@@ -8,7 +8,7 @@ import PressQuote from '@/components/PressQuote.vue'
 usePageMeta({
   title: 'Press',
   description:
-    "Reviews and press coverage of Ben Schulzke's Shakespeare work, including The Spokesman-Review on Hamlet and The Inlander's Best of the Inland Northwest 2026 readers' poll.",
+    'Reviews and press coverage of Ben Schulzke’s Shakespeare work, including The Spokesman-Review on Hamlet and The Inlander’s Best of the Inland Northwest 2026 readers’ poll.',
 })
 
 // Newest first; undated items (statements) lead, since they're about current work.

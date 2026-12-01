@@ -6,7 +6,7 @@ import ProductionCard from '@/components/ProductionCard.vue'
 usePageMeta({
   title: 'Productions',
   description:
-    "Shakespeare productions featuring Ben Schulzke, including Hamlet and The Taming of the Shrew with Shakespeare Coeur d'Alene.",
+    'Shakespeare productions featuring Ben Schulzke, including Hamlet and The Taming of the Shrew with Shakespeare Coeur d’Alene.',
 })
 </script>
 

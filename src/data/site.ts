@@ -9,7 +9,7 @@ export const site = {
 
   /** The single strongest credit, shown under the name on the homepage. */
   headlineCredit: {
-    text: "Hamlet (title role) — Shakespeare Coeur d'Alene, 2025",
+    text: 'Hamlet (title role) — Shakespeare Coeur d’Alene, 2025',
     production: 'hamlet',
   },
 
@@ -36,7 +36,7 @@ export const site = {
 
   /** Default description for search engines and link previews. */
   metaDescription:
-    "Ben Schulzke is a Carson City–based actor specializing in Shakespeare and classical work, with recent credits including the title role in Hamlet and Tranio in The Taming of the Shrew with Shakespeare Coeur d'Alene.",
+    'Ben Schulzke is a Carson City–based actor specializing in Shakespeare and classical work, with recent credits including the title role in Hamlet and Tranio in The Taming of the Shrew with Shakespeare Coeur d’Alene.',
 
   /**
    * The site's public address, with no trailing slash. Used for canonical

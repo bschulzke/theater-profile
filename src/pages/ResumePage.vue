@@ -10,7 +10,7 @@ import ResponsivePhoto from '@/components/ResponsivePhoto.vue'
 usePageMeta({
   title: 'Resume',
   description:
-    "Acting resume for Ben Schulzke: Shakespeare Coeur d'Alene (Hamlet, Tranio), Hale Centre Theatre, The Chosen; training and awards.",
+    'Acting resume for Ben Schulzke: Shakespeare Coeur d’Alene (Hamlet, Tranio), Hale Centre Theatre, The Chosen; training and awards.',
 })
 
 const hasPdf = __HAS_RESUME_PDF__

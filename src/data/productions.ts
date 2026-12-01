@@ -15,7 +15,7 @@ export const productions: Production[] = [
     slug: 'hamlet',
     title: 'Hamlet',
     role: 'Hamlet',
-    company: "Shakespeare Coeur d'Alene",
+    company: 'Shakespeare Coeur d’Alene',
     year: 2025,
     director: 'Mary Bowers',
     // Play titles in `summary` (the production's title, with or without a
@@ -23,7 +23,7 @@ export const productions: Production[] = [
     summary: 'Title role in a modern-dress Hamlet with Shakespeare’s text unchanged.',
     concept: ['A modern-dress adaptation, with Shakespeare’s text unchanged.'],
     metaDescription:
-      "Ben Schulzke as Hamlet in Shakespeare Coeur d'Alene's modern-dress Hamlet (2025): production photos, press and credits.",
+      'Ben Schulzke as Hamlet in Shakespeare Coeur d’Alene’s modern-dress Hamlet (2025): production photos, press and credits.',
     photos: [
       {
         src: 'hamlet/disgusted',
@@ -72,14 +72,14 @@ export const productions: Production[] = [
     title: 'The Taming of the Shrew',
     billedAs: 'The Tamin’ of the Shrew',
     role: 'Tranio',
-    company: "Shakespeare Coeur d'Alene",
+    company: 'Shakespeare Coeur d’Alene',
     year: 2026,
-    venue: "Kroc Center, Coeur d'Alene · March 2026",
+    venue: 'Kroc Center, Coeur d’Alene · March 2026',
     director: 'Mary Bowers',
     summary: 'Tranio in a Western-set Taming of the Shrew.',
     concept: ['Set in the Old West, with cowboy boots, fringe and Southern accents.'],
     metaDescription:
-      "Ben Schulzke as Tranio in Shakespeare Coeur d'Alene's Western-set Taming of the Shrew (2026).",
+      'Ben Schulzke as Tranio in Shakespeare Coeur d’Alene’s Western-set Taming of the Shrew (2026).',
     photos: [
       {
         src: 'shrew/tranio',

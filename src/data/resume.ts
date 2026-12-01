@@ -10,7 +10,7 @@ export const theatre = [
   {
     role: 'Tranio',
     production: 'The Taming of the Shrew',
-    company: "Shakespeare Coeur d'Alene",
+    company: 'Shakespeare Coeur d’Alene',
     year: 2026,
     director: 'Mary Bowers',
     slug: 'taming-of-the-shrew',
@@ -18,7 +18,7 @@ export const theatre = [
   {
     role: 'Hamlet',
     production: 'Hamlet',
-    company: "Shakespeare Coeur d'Alene",
+    company: 'Shakespeare Coeur d’Alene',
     year: 2025,
     director: 'Mary Bowers',
     slug: 'hamlet',

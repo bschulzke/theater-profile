@@ -27,7 +27,7 @@ export interface PressItem {
   critic?: string
   /** The person's title, for statements, e.g. "Artistic Director". */
   role?: string
-  /** The person's organization, for statements, e.g. "Shakespeare Coeur d'Alene". */
+  /** The person's organization, for statements, e.g. 'Shakespeare Coeur d’Alene'. */
   organization?: string
   /** ISO date, e.g. '2025-10-22'; '2025-10' or '2025' if the exact day isn't known. */
   date?: string
@@ -92,7 +92,7 @@ export interface Production {
   role: string
   company: string
   year: number
-  /** e.g. "Kroc Center, Coeur d'Alene · March 2026". */
+  /** e.g. 'Kroc Center, Coeur d’Alene · March 2026'. */
   venue?: string
   director?: string
   /** One sentence for the production card. */

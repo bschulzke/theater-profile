@@ -10,6 +10,7 @@ Stack: Vue 3 + vue-router, prerendered with vite-ssg (one static HTML file per p
 - **Privacy:** never publish street address, phone number, or references' contact details. Location appears only as "Carson City, NV · Reno–Tahoe area". Public contact is the email address ben@benschulzke.com.
 - **Every photo shows a photographer credit**, rendered as "Photo: <name>". `credit` is a required field on every photo in `src/data/productions.ts`; the headshot's credit is `headshotCredit` in `src/data/site.ts`, and the headshot is hidden if that is empty. Never display a photo without a credit.
 - **Press quotes are verbatim and attributed.** Reviews: critic, publication, date, link. Statements (e.g. from a director): person, title, organization. Never edit a quote's wording; the only allowed change is typographic apostrophes and quotes (’ “ ”), used consistently in all quote text. Shorter versions are `excerpts` cut automatically from the stored text (whole sentences, or cut after a phrase and marked with …), never retyped. Never present shared praise as solo praise: shared quotes carry a `context` label.
+- **Curly quotes and apostrophes everywhere** (’ “ ”) in anything the site shows: copy, names (Shakespeare Coeur d’Alene), quotes, alt text, page titles and meta descriptions. Straight ' and " belong only in code.
 - **Discoverable by name search.** Directors will Google "Ben Schulzke actor". Every page ships real prerendered HTML with its own `<title>`, meta description, canonical link and Open Graph tags; `sitemap.xml` and `robots.txt` are generated at build.
 - **Link previews:** every page uses `public/og-image.jpg` (1200×630, built by `npm run og`) with og:image:alt "Ben Schulzke as Hamlet" and the short bio as og:description. The site's base URL is one value, `siteUrl` in `src/data/site.ts` (currently `https://benschulzke.com`).
 - Accessible (alt text on every image, keyboard nav, good contrast) and fast (responsive, lazy-loaded, WebP images).
@@ -20,7 +21,7 @@ Stack: Vue 3 + vue-router, prerendered with vite-ssg (one static HTML file per p
    Detail page: role, company, year, venue, director, short concept note, photos (lightbox), press quotes, links to press coverage, photo credits.
 3. **Video** — embedded clips (YouTube/Vimeo unlisted). "Coming soon" cards until clips exist.
 4. **Press** — every published item, newest first (undated statements first): the Mary Bowers testimonial, the Shrew preview, the Inlander poll placement, the Hamlet review with its pull quotes.
-5. **About** — long bio, then the first sentence of Mary Bowers's quote (cut after "…clever and cunning Tranio…") with the accent left rule, then Resume/Contact buttons. Headshot alongside.
+5. **About** — long bio, then the first sentence of Mary Bowers’s quote (cut after "…clever and cunning Tranio…") with the accent left rule, then Resume/Contact buttons. Headshot alongside.
 6. **Resume** — web version with headshot, vitals and a Downloads block (`#downloads`): headshot JPG, plus the PDF (`public/ben-schulzke-resume.pdf`) once that file exists.
 7. **404** — full-bleed stage photo (`notFoundPhoto` in `src/data/site.ts`, credited "Photo: Jack Wade") behind "This page has exited, pursued." and a link home.
 8. **Contact** — email ben@benschulzke.com as a mailto link (also in the footer on every page), a Netlify Forms contact form, and an agent block (hidden while empty).
@@ -28,14 +29,14 @@ Stack: Vue 3 + vue-router, prerendered with vite-ssg (one static HTML file per p
 ## Content
 
 ### Bio (long) — `src/data/bio.ts`
-Ben Schulzke is an actor whose recent work has centered on Shakespeare. He played the title role in Shakespeare Coeur d'Alene's *Hamlet* (2025), which The Spokesman-Review praised for its intensity and which readers voted 2nd for Best Local Theater Production in The Inlander's Best of the Inland Northwest 2026 poll. He returned to the company in 2026 as Tranio in a Western-set *Taming of the Shrew*. His other stage credits include *One for the Pot* at Hale Centre Theatre, and on screen he has appeared in *The Chosen*.
+Ben Schulzke is an actor whose recent work has centered on Shakespeare. He played the title role in Shakespeare Coeur d’Alene's *Hamlet* (2025), which The Spokesman-Review praised for its intensity and which readers voted 2nd for Best Local Theater Production in The Inlander’s Best of the Inland Northwest 2026 poll. He returned to the company in 2026 as Tranio in a Western-set *Taming of the Shrew*. His other stage credits include *One for the Pot* at Hale Centre Theatre, and on screen he has appeared in *The Chosen*.
 
 Ben started working on Shakespeare in high school. He competed at the Utah Shakespeare Festival and placed in both the monologue and ensemble scene categories. Based in Carson City, Nevada, he focuses on Shakespeare and the classics and works in straight plays of every kind. He also holds a B.S. in Computer Science from Brigham Young University.
 
 ### Bio (short) — `metaDescription` in `src/data/site.ts`
 Used for search descriptions, og:description and the homepage section below the hero.
 
-Ben Schulzke is a Carson City–based actor specializing in Shakespeare and classical work, with recent credits including the title role in Hamlet and Tranio in The Taming of the Shrew with Shakespeare Coeur d'Alene.
+Ben Schulzke is a Carson City–based actor specializing in Shakespeare and classical work, with recent credits including the title role in Hamlet and Tranio in The Taming of the Shrew with Shakespeare Coeur d’Alene.
 
 ### Resume — `src/data/resume.ts`
 
@@ -44,8 +45,8 @@ Ben Schulzke is a Carson City–based actor specializing in Shakespeare and clas
 **Theatre**
 | Role | Production | Company | Year | Director |
 |---|---|---|---|---|
-| Tranio | The Taming of the Shrew | Shakespeare Coeur d'Alene | 2026 | Mary Bowers |
-| Hamlet | Hamlet | Shakespeare Coeur d'Alene | 2025 | Mary Bowers |
+| Tranio | The Taming of the Shrew | Shakespeare Coeur d’Alene | 2026 | Mary Bowers |
+| Hamlet | Hamlet | Shakespeare Coeur d’Alene | 2025 | Mary Bowers |
 | The Body Double | One for the Pot | Hale Centre Theatre | 2022 | — |
 
 **Film / Television**
@@ -76,13 +77,13 @@ Ben Schulzke is a Carson City–based actor specializing in Shakespeare and clas
 - **Inlander Best of the Inland Northwest 2026 (readers’ poll)** — Hamlet: 2nd place, Best Local Theater Production. Verified by Ben. Dated "2026"; exact date and results link optional.
 - **Shrew preview** (a preview, not a review) — Azaria Podplesky, The Spokesman-Review, Mar 12, 2026.
   https://www.spokesman.com/stories/2026/mar/12/shakespeare-coeur-dalene-puts-a-little-twang-on-th
-- **Director testimonial on Tranio** (approved for use; no publication, URL or date) — Mary Bowers, Artistic Director, Shakespeare Coeur d'Alene:
+- **Director testimonial on Tranio** (approved for use; no publication, URL or date) — Mary Bowers, Artistic Director, Shakespeare Coeur d’Alene:
   “After his brilliant performance of a broken and raging Hamlet, Ben switched gears completely to play the clever and cunning Tranio in our Wild West The Tamin’ of the Shrew. He brought so much to the role with wonderful comedic timing and effortless charm. He has great instincts and was up for trying almost anything to get his character just right.”
   Full text on the Press page; sentences 2–3 on the Shrew page; sentence 1 cut after "clever and cunning Tranio…" on the About page.
 
 ### Productions — `src/data/productions.ts`
-- **Hamlet** (2025): "A modern-dress adaptation, with Shakespeare's text unchanged." Six photos (disgusted close-up [featured], shouting at Gertrude, "What a piece of work is a man", standing, huddle, prayer scene), all credited "Photo: Jack Wade" (stills from his production video).
-- **The Taming of the Shrew** (2026), billed as "The Tamin’ of the Shrew"; Kroc Center, Coeur d'Alene · March 2026: "Set in the Old West, with cowboy boots, fringe and Southern accents." Two photos (Tranio [featured], Tranio and Lucentio), credited "Photo: Jack Wade".
+- **Hamlet** (2025): "A modern-dress adaptation, with Shakespeare’s text unchanged." Six photos (disgusted close-up [featured], shouting at Gertrude, "What a piece of work is a man", standing, huddle, prayer scene), all credited "Photo: Jack Wade" (stills from his production video).
+- **The Taming of the Shrew** (2026), billed as "The Tamin’ of the Shrew"; Kroc Center, Coeur d’Alene · March 2026: "Set in the Old West, with cowboy boots, fringe and Southern accents." Two photos (Tranio [featured], Tranio and Lucentio), credited "Photo: Jack Wade".
 
 ### Headshot
 `photos-originals/headshot.JPG` → photo id `headshot/main`, credited "Photo: Kiana Bates". Used on the homepage (below the hero), About and Resume, and as the download on the Resume page.
