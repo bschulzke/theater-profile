@@ -26,8 +26,10 @@ export interface ResolvedPhoto {
   jpgSrcset: string
   /** Mid-size JPEG for the <img> fallback src. */
   fallback: string
-  /** Largest available JPEG (lightbox). */
+  /** Largest available WebP (lightbox). */
   large: string
+  /** Largest available JPEG (downloads). */
+  largeJpg: string
 }
 
 export function resolvePhoto(id: string): ResolvedPhoto {
@@ -45,5 +47,6 @@ export function resolvePhoto(id: string): ResolvedPhoto {
     jpgSrcset: set('jpg'),
     fallback: url(id, `${mid}.jpg`),
     large: url(id, `${max}.webp`),
+    largeJpg: url(id, `${max}.jpg`),
   }
 }

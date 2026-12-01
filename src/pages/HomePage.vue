@@ -6,6 +6,7 @@ import { usePageMeta } from '@/lib/seo'
 import ResponsivePhoto from '@/components/ResponsivePhoto.vue'
 import ProductionCard from '@/components/ProductionCard.vue'
 import PressQuote from '@/components/PressQuote.vue'
+import { headshot } from '@/lib/headshot'
 import type { Photo } from '@/data/types'
 
 usePageMeta({})
@@ -52,6 +53,17 @@ const review = pressFor(hamlet.slug).find((p) => p.kind === 'review')
         <RouterLink class="button" to="/resume">Resume</RouterLink>
         <RouterLink class="button" to="/contact">Contact</RouterLink>
       </nav>
+    </div>
+  </section>
+
+  <section v-if="headshot" class="container intro" aria-label="About Ben">
+    <ResponsivePhoto class="intro-photo" :photo="headshot" sizes="(min-width: 48rem) 18rem, 92vw" />
+    <div class="intro-text">
+      <p class="intro-bio">{{ site.metaDescription }}</p>
+      <p class="intro-links">
+        <RouterLink to="/about">More about Ben</RouterLink>
+        <RouterLink to="/resume#downloads">Download headshot &amp; resume</RouterLink>
+      </p>
     </div>
   </section>
 
@@ -125,6 +137,33 @@ h1 {
   }
 }
 
+.intro {
+  display: grid;
+  gap: 1.5rem 3rem;
+  align-items: center;
+  padding-top: clamp(2.5rem, 6vw, 4rem);
+}
+@media (min-width: 48rem) {
+  .intro {
+    grid-template-columns: 18rem 1fr;
+  }
+}
+.intro-photo {
+  max-width: 18rem;
+}
+.intro-bio {
+  font-family: var(--serif);
+  font-size: clamp(1.4rem, 2.4vw, 1.75rem);
+  line-height: 1.35;
+  max-width: 34rem;
+}
+.intro-links {
+  display: flex;
+  flex-wrap: wrap;
+  gap: 0.5rem 1.75rem;
+  margin: 0;
+  font-weight: 600;
+}
 .recent {
   padding-top: clamp(2.5rem, 6vw, 4rem);
 }

@@ -2,91 +2,97 @@
 
 Vue SPA portfolio for a stage actor specializing in Shakespeare and classical work (also open to any straight play; NOT musicals). Primary audience: artistic directors and casting people at regional/classical theatres (e.g. Lake Tahoe-area Shakespeare companies). They spend under a minute on the site, so the homepage must instantly show: face, name, type of work, strongest credit, contact.
 
+Stack: Vue 3 + vue-router, prerendered with vite-ssg (one static HTML file per page), deployed on Netlify (`netlify.toml`). See README.md for commands.
+
 ## Principles
-- **Content lives in data files, not components.** All copy, credits, press, photo lists and captions go in `src/data/` (TypeScript/JSON) so Ben can edit text without touching Vue code.
+- **Content lives in data files, not components.** All copy, credits, press, photo lists and captions go in `src/data/` so Ben can edit text without touching Vue code. This file mirrors that content; when they disagree, `src/data/` is what the site shows.
 - **Photos lead the design.** Restrained, classical-but-modern aesthetic; let production photography carry the visual weight. No musical-theatre styling or language anywhere.
-- **Privacy:** never publish street address, phone number, or references' contact details. Location appears only as "Carson City, NV · Reno–Tahoe area". Contact via email (or a contact form).
-- **Every production photo shows a photographer credit** (from the data file). Never display a photo without one.
-- **Press quotes are verbatim and attributed** (critic, publication, date, link). Never edit a quote's wording; never present shared praise as solo praise.
-- **Discoverable by name search.** Directors will Google "Ben Schulzke actor". Use prerendering/static generation (e.g. vite-ssg) or equivalent so each page ships real HTML with proper `<title>`, meta description and Open Graph tags.
+- **Privacy:** never publish street address, phone number, or references' contact details. Location appears only as "Carson City, NV · Reno–Tahoe area". Public contact is the email address ben@benschulzke.com.
+- **Every photo shows a photographer credit**, rendered as "Photo: <name>". `credit` is a required field on every photo in `src/data/productions.ts`; the headshot's credit is `headshotCredit` in `src/data/site.ts`, and the headshot is hidden if that is empty. Never display a photo without a credit.
+- **Press quotes are verbatim and attributed.** Reviews: critic, publication, date, link. Statements (e.g. from a director): person, title, organization. Never edit a quote's wording; the only allowed change is typographic apostrophes and quotes (’ “ ”), used consistently in all quote text. Shorter versions are `excerpts` cut automatically from the stored text (whole sentences, or cut after a phrase and marked with …), never retyped. Never present shared praise as solo praise: shared quotes carry a `context` label.
+- **Discoverable by name search.** Directors will Google "Ben Schulzke actor". Every page ships real prerendered HTML with its own `<title>`, meta description, canonical link and Open Graph tags; `sitemap.xml` and `robots.txt` are generated at build.
+- **Link previews:** every page uses `public/og-image.jpg` (1200×630, built by `npm run og`) with og:image:alt "Ben Schulzke as Hamlet" and the short bio as og:description. The site's base URL is one value, `siteUrl` in `src/data/site.ts` (currently `https://benschulzke.com`).
 - Accessible (alt text on every image, keyboard nav, good contrast) and fast (responsive, lazy-loaded, WebP images).
 
 ## Site map
-1. **Home** — headshot, name, "Actor · Shakespeare & Classical", location line; hero Hamlet photo with best pull quote; links to Resume, Productions, Contact.
+1. **Home** — hero: Hamlet close-up with name, "Actor · Shakespeare & Classical", location line, strongest credit, the Spokesman-Review pull quote, and buttons to Productions, Resume, Contact. Directly below: headshot on the left; short bio, "More about Ben" (About) and "Download headshot & resume" (Resume page downloads) on the right, stacked on mobile. Then "Recent work" production cards.
 2. **Productions** — card per show linking to a detail page. Order: Hamlet, Taming of the Shrew, then a smaller "Earlier Work" section (high school shows).
-   Detail page: role, company, year, director, short concept note, 4–8 photos (lightbox), press quote(s), photo credits.
-3. **Video** — embedded clips (YouTube/Vimeo unlisted). Placeholder until clips exist.
-4. **Press** — pull quotes + links; Inlander poll placement.
-5. **About** — bio (below).
-6. **Resume** — web version + downloadable PDF (`public/ben-schulzke-resume.pdf`).
-7. **Contact** — email ben@benschulzke.com + Netlify contact form; agent block (empty for now, easy to add later).
+   Detail page: role, company, year, venue, director, short concept note, photos (lightbox), press quotes, links to press coverage, photo credits.
+3. **Video** — embedded clips (YouTube/Vimeo unlisted). "Coming soon" cards until clips exist.
+4. **Press** — every published item, newest first (undated statements first): the Mary Bowers testimonial, the Shrew preview, the Inlander poll placement, the Hamlet review with its pull quotes.
+5. **About** — long bio, then the first sentence of Mary Bowers's quote (cut after "…clever and cunning Tranio…") with the accent left rule, then Resume/Contact buttons. Headshot alongside.
+6. **Resume** — web version with headshot, vitals and a Downloads block (`#downloads`): headshot JPG, plus the PDF (`public/ben-schulzke-resume.pdf`) once that file exists.
+7. **Contact** — email ben@benschulzke.com as a mailto link (also in the footer on every page), a Netlify Forms contact form, and an agent block (hidden while empty).
 
 ## Content
 
-### Bio (long)
+### Bio (long) — `src/data/bio.ts`
 Ben Schulzke is an actor whose recent work has centered on Shakespeare. He played the title role in Shakespeare Coeur d'Alene's *Hamlet* (2025), which The Spokesman-Review praised for its intensity and which readers voted 2nd for Best Local Theater Production in The Inlander's Best of the Inland Northwest 2026 poll. He returned to the company in 2026 as Tranio in a Western-set *Taming of the Shrew*. His other stage credits include *One for the Pot* at Hale Centre Theatre, and on screen he has appeared in *The Chosen*.
 
 Ben started working on Shakespeare in high school. He competed at the Utah Shakespeare Festival and placed in both the monologue and ensemble scene categories. Based in Carson City, Nevada, he focuses on Shakespeare and the classics and works in straight plays of every kind. He also holds a B.S. in Computer Science from Brigham Young University.
 
-### Bio (short / meta description)
+### Bio (short) — `metaDescription` in `src/data/site.ts`
+Used for search descriptions, og:description and the homepage section below the hero.
+
 Ben Schulzke is a Carson City–based actor specializing in Shakespeare and classical work, with recent credits including the title role in Hamlet and Tranio in The Taming of the Shrew with Shakespeare Coeur d'Alene.
 
-### Vitals
-Height 5'10" · Eyes Brown · Hair Brown
+### Resume — `src/data/resume.ts`
 
-### Theatre
+**Vitals:** Height 5′10″ · Eyes Brown · Hair Brown
+
+**Theatre**
 | Role | Production | Company | Year | Director |
 |---|---|---|---|---|
-| Tranio | The Taming of the Shrew (Western-set "The Tamin' of the Shrew") | Shakespeare Coeur d'Alene | 2026 | Mary Bowers |
+| Tranio | The Taming of the Shrew | Shakespeare Coeur d'Alene | 2026 | Mary Bowers |
 | Hamlet | Hamlet | Shakespeare Coeur d'Alene | 2025 | Mary T. Bowers |
 | The Body Double | One for the Pot | Hale Centre Theatre | 2022 | — |
 
-### Film / TV
+**Film / Television**
 | Role | Production | Company | Year |
 |---|---|---|---|
 | Supporting | The Chosen | VidAngel Studios | 2020 |
 
-### Voice / Audio Drama
-| Role | Production | Year |
-|---|---|---|
-| Lennox | Celestial Horizons (podcast / audio drama; voice role) | 2021 |
+**Voice / Audio Drama**
+| Role | Production | Company | Year |
+|---|---|---|---|
+| Lennox | Celestial Horizons (audio drama) | Celestial Horizons | 2021 |
 
-### Earlier Work (Pleasant Grove High School)
-John Proctor, *The Crucible* (2017) · Puck, *A Midsummer Night's Dream* (2016) · Everyman, *Everyman* (2015)
+**Educational Theatre** (Pleasant Grove High School): John Proctor, *The Crucible* (2017) · Puck, *A Midsummer Night’s Dream* (2016) · Everyman, *Everyman* (2015)
 
-### Awards (Utah Shakespeare Festival high school competition)
-2017 3rd Place Monologues · 2015 2nd Place Ensemble Scene · 2014 1st Place Sweepstakes · 2013 1st Place Sweepstakes · 2013 3rd Place Ensemble Scene
+**Training:** Stage combat (rapier) — Brian Rempel and Sarah Davies, Spokane Combat Core
 
-### Training
-Stage combat (rapier) — Brian Rempel and Sarah Davies, Spokane Combat Core.
-The resume has no Special Skills section and does not list voice training or piano.
+**Education:** Brigham Young University — B.S. Computer Science, 2024
 
-### Education
-Brigham Young University — B.S. Computer Science, 2024
+**Awards** (Utah Shakespeare Festival — High School Competition): 2017 3rd Place, Monologues · 2015 2nd Place, Ensemble Scene · 2014 1st Place, Sweepstakes · 2013 1st Place, Sweepstakes · 2013 3rd Place, Ensemble Scene
 
-### Press
-- **Hamlet review** — Azaria Podplesky, The Spokesman-Review, Oct. 22, 2025.
+### Press — `src/data/press.ts`
+- **Hamlet review** — Azaria Podplesky, The Spokesman-Review, Oct 22, 2025.
   https://www.spokesman.com/stories/2025/oct/22/stage-review-shakespeare-coeur-dalene-brings-inten/
-  Pull quotes (all verified, in src/data/press.ts):
-  1. "Schulzke portrays Hamlet as if he's on the brink of breaking down…" (homepage hero + Hamlet page)
-  2. "As Hamlet, Ophelia and Laertes, Schulzke, Simpson and Kittilstved, respectively, really blew me away." (shared praise, Hamlet page)
-  3. "Seeing him and Schulzke battle it out, literally, in the final moments of the show was a real nail-biter." (shared, final duel, Hamlet page)
-  4. "It's dark, but with lots of humor and sword-fighting, it's wildly entertaining." (production-level, Hamlet page)
-- **Inlander Best of the Inland Northwest 2026** — Hamlet, 2nd place, Best Local Theater Production (readers' poll). Verified by Ben.
-- **Shrew preview** (not a review — label as preview/coverage) — Azaria Podplesky, The Spokesman-Review, Mar. 12, 2026.
+  1. “Schulzke portrays Hamlet as if he’s on the brink of breaking down…” — about Ben; homepage hero + Hamlet page.
+  2. “As Hamlet, Ophelia and Laertes, Schulzke, Simpson and Kittilstved, respectively, really blew me away.” — shared; context "On the three leads"; Hamlet page.
+  3. “Seeing him and Schulzke battle it out, literally, in the final moments of the show was a real nail-biter.” — shared; context "On the final duel with Laertes (Kittilstved)"; Hamlet page.
+  4. “It’s dark, but with lots of humor and sword-fighting, it’s wildly entertaining.” — production-level; context "On the production"; Hamlet page.
+- **Inlander Best of the Inland Northwest 2026 (readers’ poll)** — Hamlet: 2nd place, Best Local Theater Production. Verified by Ben. Dated "2026"; exact date and results link optional.
+- **Shrew preview** (a preview, not a review) — Azaria Podplesky, The Spokesman-Review, Mar 12, 2026.
   https://www.spokesman.com/stories/2026/mar/12/shakespeare-coeur-dalene-puts-a-little-twang-on-th
-- **Director quote on Tranio** — TODO: pending from Mary Bowers. Attribute as "Mary Bowers, Director, Shakespeare Coeur d'Alene".
+- **Director testimonial on Tranio** (approved for use; no publication, URL or date) — Mary Bowers, Artistic Director, Shakespeare Coeur d'Alene:
+  “After his brilliant performance of a broken and raging Hamlet, Ben switched gears completely to play the clever and cunning Tranio in our Wild West The Tamin’ of the Shrew. He brought so much to the role with wonderful comedic timing and effortless charm. He has great instincts and was up for trying almost anything to get his character just right.”
+  Full text on the Press page; sentences 2–3 on the Shrew page; sentence 1 cut after "clever and cunning Tranio…" on the About page.
 
-### Production notes
-- Hamlet: modern-dress adaptation; Shakespeare's text unchanged. Photo credit: Jack Wade (the credit The Inlander used for the same photos).
-- Taming of the Shrew: set in the Old West — cowboy boots, fringe, Southern accents. Kroc Center, Coeur d'Alene, March 2026. Photo credit TODO.
+### Productions — `src/data/productions.ts`
+- **Hamlet** (2025): "A modern-dress adaptation, with Shakespeare's text unchanged." Four photos, all credited "Photo: Jack Wade" (stills from his production video).
+- **The Taming of the Shrew** (2026), billed as "The Tamin’ of the Shrew"; Kroc Center, Coeur d'Alene · March 2026: "Set in the Old West, with cowboy boots, fringe and Southern accents." TODO(Ben): photos and their photographer credit.
 
-### Video
-- Hamlet "To be, or not to be" from the production recording — pending permission. Placeholder card until then.
-- Self-taped contemporary monologue — TODO.
+### Headshot
+`photos-originals/headshot.JPG` → photo id `headshot/main`, credited "Photo: Kiana Bates". Used on the homepage (below the hero), About and Resume, and as the download on the Resume page.
+
+### Video — `src/data/video.ts`
+- Hamlet "To be, or not to be" from the production recording — pending permission. "Coming soon" card until then.
+- Self-taped contemporary monologue — TODO(Ben).
 
 ## Images
 - Originals go in `photos-originals/` (git-ignored). Never commit originals.
-- A script (`npm run images`) generates web versions into `src/assets/photos/<show>/` (e.g. 2000px long edge + 800px thumbs, WebP + JPEG fallback) using sharp.
-- Photo metadata (file, alt text, caption, credit, featured flag, order) lives in `src/data/productions.ts`.
-- Until real photos are in place, use neutral placeholders of the correct aspect ratio.
+- `npm run images` generates web versions into `src/assets/photos/<show>/` (800, 1200 and 2000px long edge, WebP + JPEG, EXIF stripped) using sharp, and records sizes in `manifest.json`. Originals are named `<show>_<name>.jpg` (id `<show>/<name>`), or a single word like `headshot.jpg` (id `headshot/main`). The generated files are committed.
+- Photo metadata (src, alt text, caption, credit, featured flag, focus point; order = array order) lives in `src/data/productions.ts`.
+- Until real photos are in place, show neutral placeholders of the correct aspect ratio.
+- `npm run og` rebuilds `public/og-image.jpg`; `npm run favicons` rebuilds the favicons from `public/favicon.svg`.

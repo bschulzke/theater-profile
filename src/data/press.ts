@@ -1,13 +1,16 @@
-// Press: reviews, previews and awards.
+// Press: reviews, previews, awards and statements (quotes given directly, e.g. by a director).
 //
 // RULES
-// - Quote text must be copied EXACTLY from the source. Never edit it.
+// - Quote text must be copied EXACTLY from the source. Never edit it, except
+//   to use typographic apostrophes and quotes (’ “ ”).
+// - Shorter versions for other pages go in `excerpts`, which are cut from the
+//   stored text automatically; never retype a quote to shorten it.
 // - If a line praises Ben together with other actors, use about: 'shared' and
 //   say who in `context` (or quote the whole sentence).
 // - Set verified: true only after checking the item against the source.
 //   Unverified items do not appear anywhere on the site.
 
-import type { PressItem } from './types'
+import type { PressItem, PressQuote, QuoteExcerpt, QuotePlacement } from './types'
 
 export const press: PressItem[] = [
   {
@@ -22,7 +25,7 @@ export const press: PressItem[] = [
     verified: true,
     quotes: [
       {
-        text: "Schulzke portrays Hamlet as if he's on the brink of breaking down…",
+        text: 'Schulzke portrays Hamlet as if he’s on the brink of breaking down…',
         about: 'ben',
         placement: ['home', 'production'],
       },
@@ -35,7 +38,7 @@ export const press: PressItem[] = [
       {
         text: 'Seeing him and Schulzke battle it out, literally, in the final moments of the show was a real nail-biter.',
         about: 'shared',
-        context: 'On the final duel',
+        context: 'On the final duel with Laertes (Kittilstved)',
         placement: ['production'],
       },
       {
@@ -70,13 +73,26 @@ export const press: PressItem[] = [
     verified: true,
     quotes: [],
   },
-  // TODO: director quote on Tranio, pending from Mary Bowers. When it arrives:
-  // {
-  //   id: 'bowers-tranio', kind: 'review', publication: "Shakespeare Coeur d'Alene",
-  //   critic: 'Mary Bowers, Director', date: '2026-..-..', production: 'taming-of-the-shrew',
-  //   label: 'From the director', verified: true,
-  //   quotes: [{ text: '…exact words…', about: 'ben', placement: ['production'] }],
-  // },
+  {
+    id: 'bowers-tranio',
+    kind: 'statement',
+    critic: 'Mary Bowers',
+    role: 'Artistic Director',
+    organization: "Shakespeare Coeur d'Alene",
+    production: 'taming-of-the-shrew',
+    label: 'On Tranio in The Taming of the Shrew',
+    verified: true, // approved for use by Mary Bowers
+    quotes: [
+      {
+        text: 'After his brilliant performance of a broken and raging Hamlet, Ben switched gears completely to play the clever and cunning Tranio in our Wild West The Tamin’ of the Shrew. He brought so much to the role with wonderful comedic timing and effortless charm. He has great instincts and was up for trying almost anything to get his character just right.',
+        about: 'ben',
+        excerpts: [
+          { placement: 'production', sentences: [2, 3] },
+          { placement: 'about', sentences: [1], endAfter: 'clever and cunning Tranio' },
+        ],
+      },
+    ],
+  },
 ]
 
 export const publishedPress = press.filter((p) => p.verified)
@@ -85,11 +101,55 @@ export function pressFor(production: string) {
   return publishedPress.filter((p) => p.production === production)
 }
 
-/** The first verified quote marked for the homepage, with its source. */
-export function homeQuote() {
-  for (const item of publishedPress) {
-    const quote = item.quotes.find((q) => q.placement?.includes('home'))
-    if (quote) return { item, quote }
+/** Split quote text into sentences (on . ! ? or … followed by a space). */
+function sentencesOf(text: string) {
+  return text.split(/(?<=[.!?…])\s+(?=\S)/)
+}
+
+/**
+ * Cut an excerpt from a quote's stored text. Throws (failing the build) if the
+ * excerpt doesn't match the text, so a cut can never silently go wrong.
+ */
+export function excerptText(text: string, excerpt: QuoteExcerpt) {
+  const all = sentencesOf(text)
+  const [first, ...rest] = excerpt.sentences
+  const last = rest.length ? rest[rest.length - 1]! : first!
+  const consecutive = excerpt.sentences.every((n, i) => n === first! + i)
+  if (!first || !consecutive || first < 1 || last > all.length) {
+    throw new Error(`Bad excerpt sentences ${excerpt.sentences} for: ${text.slice(0, 40)}…`)
   }
-  return undefined
+  let out = all.slice(first - 1, last).join(' ')
+  if (excerpt.endAfter) {
+    const at = out.indexOf(excerpt.endAfter)
+    if (at < 0) throw new Error(`Excerpt phrase "${excerpt.endAfter}" not found in quote`)
+    out = out.slice(0, at + excerpt.endAfter.length) + '…'
+  }
+  return out
+}
+
+export interface PlacedQuote {
+  item: PressItem
+  quote: PressQuote
+  /** The text to show here: the full quote or an excerpt of it. */
+  text: string
+}
+
+/** Every published quote (or excerpt) placed at `placement`, in data order. */
+export function quotesFor(placement: QuotePlacement, items = publishedPress): PlacedQuote[] {
+  return items.flatMap((item) =>
+    item.quotes.flatMap((quote) => {
+      const placed: PlacedQuote[] = []
+      if (quote.placement?.includes(placement)) placed.push({ item, quote, text: quote.text })
+      for (const ex of quote.excerpts ?? []) {
+        if (ex.placement === placement)
+          placed.push({ item, quote, text: excerptText(quote.text, ex) })
+      }
+      return placed
+    }),
+  )
+}
+
+/** The first quote placed on the homepage. */
+export function homeQuote() {
+  return quotesFor('home')[0]
 }

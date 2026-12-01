@@ -15,16 +15,22 @@ export interface Photo {
   focus?: string
 }
 
-export type PressKind = 'review' | 'preview' | 'award'
+export type PressKind = 'review' | 'preview' | 'award' | 'statement'
 
 export interface PressItem {
   id: string
+  /** 'statement' = a quote given directly (e.g. by a director), not published anywhere. */
   kind: PressKind
-  publication: string
-  /** Critic / writer. Omit for polls and awards. */
+  /** Publication name, shown in italics. Omit for statements. */
+  publication?: string
+  /** Who wrote or said it: critic, writer or (for statements) the person. Omit for polls. */
   critic?: string
+  /** The person's title, for statements, e.g. "Artistic Director". */
+  role?: string
+  /** The person's organization, for statements, e.g. "Shakespeare Coeur d'Alene". */
+  organization?: string
   /** ISO date, e.g. '2025-10-22'; '2025-10' or '2025' if the exact day isn't known. */
-  date: string
+  date?: string
   url?: string
   /** Production slug (from productions.ts) this item is about. */
   production?: string
@@ -40,23 +46,42 @@ export interface PressItem {
   quotes: PressQuote[]
 }
 
+export type QuotePlacement = 'home' | 'production' | 'about'
+
 export interface PressQuote {
   /**
-   * VERBATIM wording from the source. Never edit, trim or "tidy" it.
-   * Mark any omitted text with … and never join separate sentences.
+   * VERBATIM wording from the source. Never edit, trim or "tidy" it, except to
+   * use typographic apostrophes and quotes (’ “ ”). Mark any omitted text
+   * with … and never join separate sentences.
    */
   text: string
   /**
    * Who the praise is about:
    *  - 'ben': about Ben alone
-   *  - 'shared': about Ben together with others (describe them in `about`)
+   *  - 'shared': about Ben together with others (describe them in `context`)
    *  - 'production': about the show as a whole
    */
   about: 'ben' | 'shared' | 'production'
   /** Shown before the credit. Required for 'shared' quotes, e.g. "On the three leads". */
   context?: string
-  /** Where to use it. A quote with no placement only appears on the Press page. */
-  placement?: ('home' | 'production')[]
+  /**
+   * Where the FULL text is used. The Press page always shows the full text.
+   * A quote with no placement (and no excerpts) only appears on the Press page.
+   */
+  placement?: QuotePlacement[]
+  /** Shorter cuts of `text` for other places; built from the stored text, never retyped. */
+  excerpts?: QuoteExcerpt[]
+}
+
+export interface QuoteExcerpt {
+  placement: QuotePlacement
+  /** Which sentences to keep, 1-based and consecutive, e.g. [2, 3]. */
+  sentences: number[]
+  /**
+   * Cut the excerpt off right after this phrase and add "…".
+   * The phrase must appear in the chosen sentences.
+   */
+  endAfter?: string
 }
 
 export interface Production {

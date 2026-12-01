@@ -1,13 +1,16 @@
 <script setup lang="ts">
 import { bio } from '@/data/bio'
+import { quotesFor } from '@/data/press'
 import { usePageMeta } from '@/lib/seo'
 import { italicize } from '@/lib/format'
 import { headshot } from '@/lib/headshot'
 import ResponsivePhoto from '@/components/ResponsivePhoto.vue'
+import PressQuote from '@/components/PressQuote.vue'
 
 usePageMeta({ title: 'About' })
 
 const paragraphs = bio.long.map((p) => italicize(p, bio.italicize))
+const quotes = quotesFor('about')
 </script>
 
 <template>
@@ -21,6 +24,15 @@ const paragraphs = bio.long.map((p) => italicize(p, bio.italicize))
             <template v-else>{{ run.text }}</template>
           </template>
         </p>
+      </div>
+      <div v-if="quotes.length" class="quotes quote-rule">
+        <PressQuote
+          v-for="(q, i) in quotes"
+          :key="i"
+          :item="q.item"
+          :quote="q.quote"
+          :text="q.text"
+        />
       </div>
       <p class="links">
         <RouterLink class="button" to="/resume">Resume</RouterLink>
@@ -56,6 +68,12 @@ const paragraphs = bio.long.map((p) => italicize(p, bio.italicize))
 }
 cite {
   font-style: italic;
+}
+.quotes {
+  display: grid;
+  gap: 1.5rem;
+  max-width: var(--measure);
+  margin-top: 2rem;
 }
 .links {
   display: flex;

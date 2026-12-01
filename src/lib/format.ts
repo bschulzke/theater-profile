@@ -23,3 +23,11 @@ export function italicize(text: string, titles: string[]) {
     .filter(Boolean)
     .map((part) => ({ text: part, em: titles.includes(part) }))
 }
+
+/** Display names for press item kinds. */
+export const pressKindLabel = {
+  review: 'Review',
+  preview: 'Preview',
+  award: 'Award',
+  statement: 'Testimonial',
+} as const

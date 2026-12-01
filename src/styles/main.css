@@ -161,6 +161,12 @@ a:hover {
   border-color: var(--accent);
 }
 
+/* Accent rule down the left of a group of pull quotes. */
+.quote-rule {
+  padding-left: 1.25rem;
+  border-left: 2px solid var(--accent);
+}
+
 .visually-hidden {
   position: absolute !important;
   width: 1px;

@@ -4,6 +4,7 @@ import { audio, awards, education, screen, theatre, training, vitals } from '@/d
 import { earlierWork, earlierWorkNote } from '@/data/productions'
 import { usePageMeta } from '@/lib/seo'
 import { headshot } from '@/lib/headshot'
+import { resolvePhoto } from '@/lib/photos'
 import ResponsivePhoto from '@/components/ResponsivePhoto.vue'
 
 usePageMeta({
@@ -13,6 +14,8 @@ usePageMeta({
 })
 
 const hasPdf = __HAS_RESUME_PDF__
+const headshotJpg = headshot ? resolvePhoto(headshot.src).largeJpg : undefined
+const fileBase = site.name.toLowerCase().replace(/\s+/g, '-')
 
 const mediaSections = [
   { id: 'screen', heading: 'Film / Television', rows: screen },
@@ -39,9 +42,20 @@ const mediaSections = [
           </li>
         </ul>
       </div>
-      <a v-if="hasPdf" class="button button--solid" :href="site.resumePdf" download>
-        Download PDF
-      </a>
+      <div v-if="headshotJpg || hasPdf" id="downloads" class="downloads">
+        <p class="label">Downloads</p>
+        <a
+          v-if="headshotJpg"
+          class="button"
+          :href="headshotJpg"
+          :download="`${fileBase}-headshot.jpg`"
+        >
+          Headshot (JPG)
+        </a>
+        <a v-if="hasPdf" class="button button--solid" :href="site.resumePdf" download>
+          Resume (PDF)
+        </a>
+      </div>
     </header>
 
     <section aria-labelledby="theatre-heading">
@@ -160,6 +174,17 @@ const mediaSections = [
   gap: 1.5rem;
   padding-bottom: 1.5rem;
   border-bottom: 2px solid var(--ink);
+}
+.downloads {
+  display: flex;
+  flex-wrap: wrap;
+  align-items: center;
+  gap: 0.5rem;
+  scroll-margin-top: 1.5rem;
+}
+.downloads .label {
+  width: 100%;
+  margin: 0;
 }
 .headshot {
   flex: none;
