@@ -1,0 +1,11 @@
+// Cloudflare Workers config: a static-assets-only Worker serving the prerendered site.
+// The dashboard build runs `npm run build`, then `npx wrangler deploy`.
+{
+  "name": "benschulzke",
+  "compatibility_date": "2026-12-01",
+  "assets": {
+    "directory": "./dist",
+    // Unknown URLs get dist/404.html, with a 404 status.
+    "not_found_handling": "404-page"
+  }
+}

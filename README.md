@@ -1,6 +1,6 @@
 # Ben Schulzke — Actor Portfolio
 
-Vue 3 + vite-ssg site, prerendered to static HTML and deployed on Cloudflare Pages.
+Vue 3 + vite-ssg site, prerendered to static HTML and deployed as a static-assets Cloudflare Worker.
 See `CLAUDE.md` for the content and design rules.
 
 ## Commands
@@ -52,32 +52,36 @@ any of those, then check the result before committing.
 Drop the file at `public/ben-schulzke-resume.pdf`; the Download button appears
 automatically on the next build.
 
-## Deployment (Cloudflare Pages)
+## Deployment (Cloudflare Workers)
 
-The site is a plain static build, deployed with Cloudflare Pages' Git
-integration. Project settings (Workers & Pages → the project → Settings):
+The site is a static-assets-only Cloudflare Worker, configured in
+`wrangler.jsonc` (Worker name `benschulzke`, serving `./dist`). There is no
+Worker script; Cloudflare serves the prerendered files directly.
+Workers Builds deploys it from GitHub. Settings (Workers & Pages → the Worker →
+Settings → Build):
 
-| Setting                | Value                                         |
-| ---------------------- | --------------------------------------------- |
-| Production branch      | `main`                                        |
-| Build command          | `npm run build`                               |
-| Build output directory | `dist`                                        |
-| Environment variable   | `NODE_OPTIONS` = `--max-old-space-size=4096`  |
-| Preview deployments    | None (so pushes to `development` don't build) |
+| Setting                      | Value                                        |
+| ---------------------------- | -------------------------------------------- |
+| Production branch            | `main`                                       |
+| Build command                | `npm run build`                              |
+| Deploy command               | `npx wrangler deploy`                        |
+| Build variable               | `NODE_OPTIONS` = `--max-old-space-size=4096` |
+| Non-production branch builds | Off (so pushes to `development` don't build) |
 
 - Node version: Cloudflare reads `.node-version` (24).
 - Headers: `public/_headers` is copied into `dist/` and sets the security
   headers on every response, plus a one-year immutable `Cache-Control` on
   `/assets/*` (hashed filenames, so safe to cache forever).
-- 404s: the build writes `dist/404.html`; Cloudflare Pages serves it, with a
-  404 status, for any unknown URL.
+- 404s: the build writes `dist/404.html`, and `not_found_handling: "404-page"`
+  in `wrangler.jsonc` serves it, with a 404 status, for any unknown URL.
+- Check the config locally: `npm run build && npx wrangler deploy --dry-run`.
 - Contact: there is no form; the Contact page and the footer show
   ben@benschulzke.com as a mailto link.
 - The site's address lives in one place, `siteUrl` in `src/data/site.ts`;
   canonical links, link-preview image URLs and the sitemap all come from it,
   so update it if the domain changes.
 
-Cloudflare builds and publishes every push to `main`. Day-to-day work happens
+Cloudflare builds and deploys every push to `main`. Day-to-day work happens
 on `development` (not built), and a release fast-forwards `main` to it:
 
 ```sh

@@ -30,7 +30,7 @@ export default defineConfig({
     dirStyle: 'flat',
     formatting: 'minify',
     includedRoutes(paths) {
-      // /404 renders to 404.html, which Cloudflare Pages serves (with a 404 status) for
+      // /404 renders to 404.html, which Cloudflare serves (with a 404 status) for
       // unknown URLs; it stays out of the sitemap.
       const staticPaths = paths.filter((p) => !p.includes(':') && p !== '/404')
       const productionPaths = productions.map((p) => `/productions/${p.slug}`)

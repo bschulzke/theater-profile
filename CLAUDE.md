@@ -2,10 +2,10 @@
 
 Vue SPA portfolio for a stage actor specializing in Shakespeare and classical work (also open to any straight play; NOT musicals). Primary audience: artistic directors and casting people at regional/classical theatres (e.g. Lake Tahoe-area Shakespeare companies). They spend under a minute on the site, so the homepage must instantly show: face, name, type of work, strongest credit, contact.
 
-Stack: Vue 3 + vue-router, prerendered with vite-ssg (one static HTML file per page), deployed on Cloudflare Pages (`public/_headers`; settings in README.md). See README.md for commands.
+Stack: Vue 3 + vue-router, prerendered with vite-ssg (one static HTML file per page), deployed as a static-assets Cloudflare Worker (`wrangler.jsonc`, `public/_headers`; settings in README.md). See README.md for commands.
 
 ## Git workflow
-- **`main` is what's live; `development` is the next release.** Every push to `main` triggers a Cloudflare Pages production build. Preview deployments are turned off in Cloudflare, so pushing `development` doesn't build anything.
+- **`main` is what's live; `development` is the next release.** Every push to `main` triggers a Cloudflare Workers build and deploy. Non-production branch builds are turned off in Cloudflare, so pushing `development` doesn't build anything.
 - **Never commit directly to `main`.** Work on `development`. Small fixes (typos, captions, data tweaks) are committed straight to `development`. Larger or experimental work (a new page, a redesign) goes on a feature branch off `development` (e.g. `feature/<topic>`) and is merged back into `development` when done.
 - Push `development` to GitHub freely as a backup. Check changes locally with `npm run build` + `npm run preview`.
 - **Release only when Ben explicitly approves:** `git switch main && git merge --ff-only development && git push`, then switch back to `development`. Fast-forward only, so `main` never gets commits that `development` lacks and nothing ever needs merging back.
