@@ -12,7 +12,7 @@
 // Composition: everything that matters (face + text + credit) sits inside the
 // central 630x630 square, because some apps crop previews toward a square.
 
-import { readdir, writeFile } from 'node:fs/promises'
+import { readdir, readFile, writeFile } from 'node:fs/promises'
 import path from 'node:path'
 import { createRequire } from 'node:module'
 import * as fontkit from 'fontkit'
@@ -28,9 +28,9 @@ const W = 1200
 const H = 630
 const SQUARE = { left: (W - H) / 2, right: (W + H) / 2 } // 285..915
 
-// Site palette (src/styles/main.css). The background isn't fixed: it's sampled
-// from the photo's own backdrop (see sampleBackdrop) so the photo's edges blend
-// in. The homepage hero uses the same value, --hero-bg.
+// Site palette (src/styles/main.css). The background is the photo's own
+// backdrop colour, sampled by `npm run images` (manifest.json), so the photo's
+// faded edges blend in, exactly as on the homepage hero.
 const STAGE_INK = '#f2ede6'
 const STAGE_MUTED = '#b5ada2'
 
@@ -82,28 +82,6 @@ function fitSize(font, text, max, width, tracking = 0) {
   return Math.min(max, Math.floor((max * width) / measure(font, text, max, tracking)))
 }
 
-/**
- * Average colour of the photo's backdrop: a thin strip down its right edge,
- * which is plain black stage in the hero photo. Returns '#rrggbb'.
- */
-async function sampleBackdrop(input) {
-  const { data, info } = await sharp(input)
-    .resize({ width: 400 })
-    .raw()
-    .toBuffer({ resolveWithObject: true })
-  const strip = Math.max(2, Math.round(info.width * 0.02))
-  const sum = [0, 0, 0]
-  let n = 0
-  for (let y = 0; y < info.height; y++) {
-    for (let x = info.width - strip; x < info.width; x++) {
-      const i = (y * info.width + x) * info.channels
-      for (let c = 0; c < 3; c++) sum[c] += data[i + c]
-      n++
-    }
-  }
-  return '#' + sum.map((v) => Math.round(v / n).toString(16).padStart(2, '0')).join('')
-}
-
 function idFor(file) {
   const slug = (s) =>
     s
@@ -130,7 +108,11 @@ async function main() {
   const photoW = Math.round((meta.width / meta.height) * PHOTO.height)
   const photoX = Math.round(PHOTO.faceLeftAt - PHOTO.faceLeft * photoW)
   const photo = await src.resize({ height: PHOTO.height }).toBuffer()
-  const STAGE = await sampleBackdrop(photo)
+  const manifest = JSON.parse(
+    await readFile(path.join(ROOT, 'src', 'assets', 'photos', 'manifest.json'), 'utf8'),
+  )
+  const STAGE = manifest[hero.src]?.backdrop
+  if (!STAGE) throw new Error(`No backdrop for "${hero.src}" in manifest.json. Run \`npm run images\`.`)
   // Crop to the part that lands on the canvas.
   const visibleLeft = Math.max(0, -photoX)
   const visibleW = Math.min(photoW - visibleLeft, W - Math.max(0, photoX))
@@ -256,7 +238,7 @@ async function main() {
     `✓ public/og-image.jpg (${W}x${H}, ${(jpg.length / 1024).toFixed(0)} KB) — ` +
       `name ${nameFit.size}px × ${nameFit.lines.length} line(s), ` +
       `tagline ${tagFit.size}px × ${tagFit.lines.length} line(s), ` +
-      `background ${STAGE} (keep --hero-bg in src/styles/main.css in sync)`,
+      `background ${STAGE}`,
   )
 }
 

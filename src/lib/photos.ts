@@ -3,6 +3,8 @@ import manifest from '@/assets/photos/manifest.json'
 interface ManifestEntry {
   width: number
   height: number
+  /** Average colour down the photo's right edge, '#rrggbb'. */
+  backdrop: string
   sizes: { size: number; width: number; height: number }[]
 }
 
@@ -30,6 +32,8 @@ export interface ResolvedPhoto {
   large: string
   /** Largest available JPEG (downloads). */
   largeJpg: string
+  /** Colour of the photo's backdrop at its right edge (hero backgrounds). */
+  backdrop: string
 }
 
 export function resolvePhoto(id: string): ResolvedPhoto {
@@ -48,5 +52,6 @@ export function resolvePhoto(id: string): ResolvedPhoto {
     fallback: url(id, `${mid}.jpg`),
     large: url(id, `${max}.webp`),
     largeJpg: url(id, `${max}.jpg`),
+    backdrop: entry.backdrop,
   }
 }

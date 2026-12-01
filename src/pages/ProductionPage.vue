@@ -3,6 +3,7 @@ import { computed } from 'vue'
 import { getProduction } from '@/data/productions'
 import { pressFor, quotesFor } from '@/data/press'
 import { usePageMeta } from '@/lib/seo'
+import { heroBackdropStyle, heroPhotoOf } from '@/lib/hero'
 import { formatDate, pressKindLabel } from '@/lib/format'
 import ResponsivePhoto from '@/components/ResponsivePhoto.vue'
 import PhotoGallery from '@/components/PhotoGallery.vue'
@@ -18,7 +19,7 @@ const press = production ? pressFor(production.slug) : []
 const quotes = quotesFor('production', press)
 // Source links; statements have no source to link to (their quote shows above).
 const pressLinks = press.filter((item) => item.kind !== 'statement')
-const hero = production?.photos.find((p) => p.featured) ?? production?.photos[0]
+const hero = production ? heroPhotoOf(production) : undefined
 const credits = computed(() => [...new Set(production?.photos.map((p) => p.credit))].join(', '))
 
 if (production) {
@@ -35,7 +36,7 @@ if (production) {
 <template>
   <NotFoundPage v-if="!production" />
   <article v-else>
-    <div class="hero on-stage">
+    <div class="hero on-stage" :style="heroBackdropStyle(hero?.src)">
       <ResponsivePhoto
         v-if="hero"
         :photo="hero"
@@ -121,10 +122,21 @@ if (production) {
 
 <style scoped>
 .hero {
-  background: var(--stage);
+  background: var(--hero-bg, var(--stage)); /* the photo's backdrop colour */
 }
 .hero :deep(.frame) {
   max-height: 70vh;
+  background: transparent; /* let the faded edge show the hero background */
+}
+/* On wide screens the height cap makes the photo narrower than the screen
+   (from an aspect ratio of about 0.7 × 21/9 ≈ 49/30), leaving the hero
+   background to its right. Fade the photo's right edge into it so no seam
+   shows. Masked on the <img> only, so the credit stays solid. */
+@media (min-aspect-ratio: 49 / 30) {
+  .hero :deep(.photo img) {
+    -webkit-mask-image: linear-gradient(to right, #000 80%, transparent);
+    mask-image: linear-gradient(to right, #000 80%, transparent);
+  }
 }
 .eyebrow a {
   color: inherit;

@@ -18,7 +18,8 @@
         "width": 2000,
         "height": 1125
       }
-    ]
+    ],
+    "backdrop": "#050505"
   },
   "hamlet/shouting-at-gertrude": {
     "width": 3840,
@@ -39,7 +40,8 @@
         "width": 2000,
         "height": 1125
       }
-    ]
+    ],
+    "backdrop": "#1e1b16"
   },
   "hamlet/standing": {
     "width": 3840,
@@ -60,7 +62,8 @@
         "width": 2000,
         "height": 1125
       }
-    ]
+    ],
+    "backdrop": "#141c1b"
   },
   "hamlet/what-a-piece-of-work-is-man": {
     "width": 3840,
@@ -81,7 +84,8 @@
         "width": 2000,
         "height": 1125
       }
-    ]
+    ],
+    "backdrop": "#08090d"
   },
   "headshot/main": {
     "width": 1065,
@@ -102,6 +106,7 @@
         "width": 1065,
         "height": 1600
       }
-    ]
+    ],
+    "backdrop": "#c9c8c1"
   }
 }

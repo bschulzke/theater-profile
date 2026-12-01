@@ -1,27 +1,25 @@
 <script setup lang="ts">
 import { site } from '@/data/site'
 import { productions } from '@/data/productions'
+import { heroBackdropStyle, homeHeroPhoto, homeProduction } from '@/lib/hero'
 import { homeQuote, pressFor } from '@/data/press'
 import { usePageMeta } from '@/lib/seo'
 import ResponsivePhoto from '@/components/ResponsivePhoto.vue'
 import ProductionCard from '@/components/ProductionCard.vue'
 import PressQuote from '@/components/PressQuote.vue'
 import { headshot } from '@/lib/headshot'
-import type { Photo } from '@/data/types'
 
 usePageMeta({})
 
-const featured = (photos: Photo[]) => photos.find((p) => p.featured) ?? photos[0]
-
-const hamlet = productions.find((p) => p.slug === site.headlineCredit.production)!
-const heroPhoto = featured(hamlet.photos)!
+const hamlet = homeProduction
+const heroPhoto = homeHeroPhoto
 const quote = homeQuote()
 // Until a verbatim quote is added, point to the review itself.
 const review = pressFor(hamlet.slug).find((p) => p.kind === 'review')
 </script>
 
 <template>
-  <section class="hero on-stage">
+  <section class="hero on-stage" :style="heroBackdropStyle(heroPhoto.src)">
     <div class="hero-photo">
       <ResponsivePhoto
         :photo="heroPhoto"
@@ -80,7 +78,7 @@ const review = pressFor(hamlet.slug).find((p) => p.kind === 'review')
 <style scoped>
 .hero {
   position: relative;
-  background: var(--hero-bg);
+  background: var(--hero-bg, var(--stage)); /* the photo's backdrop colour */
   color: var(--stage-ink);
 }
 .hero-photo :deep(.frame) {
@@ -94,6 +92,20 @@ const review = pressFor(hamlet.slug).find((p) => p.kind === 'review')
 .hero-photo :deep(img) {
   -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent);
   mask-image: linear-gradient(to bottom, #000 86%, transparent);
+}
+/* Stacked but landscape (e.g. a phone on its side): the photo's height cap
+   makes it narrower than the screen, so fade its right edge too. */
+@media (max-width: 59.99rem) and (min-aspect-ratio: 14 / 9) {
+  .hero-photo :deep(img) {
+    -webkit-mask-image:
+      linear-gradient(to bottom, #000 86%, transparent),
+      linear-gradient(to right, #000 80%, transparent);
+    mask-image:
+      linear-gradient(to bottom, #000 86%, transparent),
+      linear-gradient(to right, #000 80%, transparent);
+    -webkit-mask-composite: source-in;
+    mask-composite: intersect;
+  }
 }
 .hero-text {
   padding: 2rem var(--gutter) 3rem;

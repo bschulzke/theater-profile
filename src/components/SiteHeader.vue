@@ -2,9 +2,13 @@
 import { computed } from 'vue'
 import { useRoute } from 'vue-router'
 import { site } from '@/data/site'
+import { heroBackdropStyle, homeHeroPhoto } from '@/lib/hero'
 
 const route = useRoute()
 const onStage = computed(() => route.name === 'home')
+// On the homepage the header sits directly above the hero photo, so it shares
+// the hero's background colour.
+const homeBackdrop = heroBackdropStyle(homeHeroPhoto.src)
 
 const links = [
   { to: '/productions', label: 'Productions' },
@@ -17,7 +21,11 @@ const links = [
 </script>
 
 <template>
-  <header class="site-header" :class="{ 'on-stage': onStage }">
+  <header
+    class="site-header"
+    :class="{ 'on-stage': onStage }"
+    :style="onStage ? homeBackdrop : undefined"
+  >
     <div class="container bar">
       <RouterLink to="/" class="wordmark">{{ site.name }}</RouterLink>
       <nav aria-label="Main">
@@ -38,7 +46,7 @@ const links = [
 }
 .site-header.on-stage {
   /* Only on the homepage, directly above the hero photo. */
-  background: var(--hero-bg);
+  background: var(--hero-bg, var(--stage));
   color: var(--stage-ink);
   border-bottom-color: transparent;
 }

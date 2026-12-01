@@ -10,7 +10,10 @@
 //
 // For each original this writes, per size in SIZES (long edge, px):
 //   <name>-<size>.webp and <name>-<size>.jpg
-// and records every photo's dimensions in src/assets/photos/manifest.json.
+// and records every photo's dimensions in src/assets/photos/manifest.json,
+// plus its `backdrop`: the average colour of a thin strip down its right edge.
+// Hero photos sit on that colour and fade into it, so no seam shows where the
+// photo ends (see the homepage and production page heroes, and `npm run og`).
 //
 // All metadata (EXIF, including any GPS location) is stripped from outputs.
 
@@ -52,6 +55,26 @@ async function mtime(p) {
   }
 }
 
+/** Average colour of the right-edge strip (2% of the width), as '#rrggbb'. */
+async function sampleBackdrop(input) {
+  const { data, info } = await sharp(input)
+    .resize({ width: 400 })
+    .removeAlpha()
+    .raw()
+    .toBuffer({ resolveWithObject: true })
+  const strip = Math.max(2, Math.round(info.width * 0.02))
+  const sum = [0, 0, 0]
+  let n = 0
+  for (let y = 0; y < info.height; y++) {
+    for (let x = info.width - strip; x < info.width; x++) {
+      const i = (y * info.width + x) * info.channels
+      for (let c = 0; c < 3; c++) sum[c] += data[i + c]
+      n++
+    }
+  }
+  return '#' + sum.map((v) => Math.round(v / n).toString(16).padStart(2, '0')).join('')
+}
+
 async function main() {
   if (!existsSync(SRC_DIR)) {
     console.log('No photos-originals/ directory; nothing to do.')
@@ -70,7 +93,11 @@ async function main() {
     // Up to date if the last file written for this photo is newer than the original.
     const lastOut = path.join(outDir, `${name}-${SIZES[SIZES.length - 1]}.jpg`)
     const upToDate = !force && manifest[id] && (await mtime(lastOut)) >= (await mtime(srcPath))
-    if (upToDate) continue
+    if (upToDate) {
+      // Entries made before `backdrop` existed: fill it in from the web version.
+      manifest[id].backdrop ??= await sampleBackdrop(lastOut)
+      continue
+    }
 
     // .rotate() applies EXIF orientation before metadata is stripped.
     const base = sharp(srcPath).rotate()
@@ -91,7 +118,8 @@ async function main() {
       sizes.push({ size, width: info.width, height: info.height })
     }
 
-    manifest[id] = { width, height, sizes }
+    const backdrop = await sampleBackdrop(await base.clone().toBuffer())
+    manifest[id] = { width, height, backdrop, sizes }
     built++
     console.log(`✓ ${file} → ${id}`)
   }
