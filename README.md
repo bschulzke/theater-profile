@@ -1,6 +1,6 @@
 # Ben Schulzke — Actor Portfolio
 
-Vue 3 + vite-ssg site, prerendered to static HTML and deployed on Netlify.
+Vue 3 + vite-ssg site, prerendered to static HTML and deployed on Cloudflare Pages.
 See `CLAUDE.md` for the content and design rules.
 
 ## Commands
@@ -52,17 +52,33 @@ any of those, then check the result before committing.
 Drop the file at `public/ben-schulzke-resume.pdf`; the Download button appears
 automatically on the next build.
 
-## Deployment (Netlify)
+## Deployment (Cloudflare Pages)
 
-Connect the repo in Netlify. `netlify.toml` sets the build command and output
-directory. The site's address lives in one place, `siteUrl` in
-`src/data/site.ts`; canonical links, link-preview image URLs and the sitemap
-all come from it, so update it if the domain changes.
-The contact form uses Netlify Forms; submissions appear under **Forms** in the
-Netlify dashboard (turn on email notifications there).
+The site is a plain static build, deployed with Cloudflare Pages' Git
+integration. Project settings (Workers & Pages → the project → Settings):
 
-Netlify builds and publishes every push to `main`. Day-to-day work happens on
-`development` (not built), and a release fast-forwards `main` to it:
+| Setting                | Value                                         |
+| ---------------------- | --------------------------------------------- |
+| Production branch      | `main`                                        |
+| Build command          | `npm run build`                               |
+| Build output directory | `dist`                                        |
+| Environment variable   | `NODE_OPTIONS` = `--max-old-space-size=4096`  |
+| Preview deployments    | None (so pushes to `development` don't build) |
+
+- Node version: Cloudflare reads `.node-version` (24).
+- Headers: `public/_headers` is copied into `dist/` and sets the security
+  headers on every response, plus a one-year immutable `Cache-Control` on
+  `/assets/*` (hashed filenames, so safe to cache forever).
+- 404s: the build writes `dist/404.html`; Cloudflare Pages serves it, with a
+  404 status, for any unknown URL.
+- Contact: there is no form; the Contact page and the footer show
+  ben@benschulzke.com as a mailto link.
+- The site's address lives in one place, `siteUrl` in `src/data/site.ts`;
+  canonical links, link-preview image URLs and the sitemap all come from it,
+  so update it if the domain changes.
+
+Cloudflare builds and publishes every push to `main`. Day-to-day work happens
+on `development` (not built), and a release fast-forwards `main` to it:
 
 ```sh
 git switch main && git merge --ff-only development && git push

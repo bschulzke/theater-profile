@@ -2,15 +2,15 @@
 
 Vue SPA portfolio for a stage actor specializing in Shakespeare and classical work (also open to any straight play; NOT musicals). Primary audience: artistic directors and casting people at regional/classical theatres (e.g. Lake Tahoe-area Shakespeare companies). They spend under a minute on the site, so the homepage must instantly show: face, name, type of work, strongest credit, contact.
 
-Stack: Vue 3 + vue-router, prerendered with vite-ssg (one static HTML file per page), deployed on Netlify (`netlify.toml`). See README.md for commands.
+Stack: Vue 3 + vue-router, prerendered with vite-ssg (one static HTML file per page), deployed on Cloudflare Pages (`public/_headers`; settings in README.md). See README.md for commands.
 
 ## Git workflow
-- **`main` is what's live; `development` is the next release.** Every push to `main` triggers a Netlify production build, and builds use up Netlify credits. Netlify doesn't build `development`, so pushing it costs nothing.
+- **`main` is what's live; `development` is the next release.** Every push to `main` triggers a Cloudflare Pages production build. Preview deployments are turned off in Cloudflare, so pushing `development` doesn't build anything.
 - **Never commit directly to `main`.** Work on `development`. Small fixes (typos, captions, data tweaks) are committed straight to `development`. Larger or experimental work (a new page, a redesign) goes on a feature branch off `development` (e.g. `feature/<topic>`) and is merged back into `development` when done.
 - Push `development` to GitHub freely as a backup. Check changes locally with `npm run build` + `npm run preview`.
 - **Release only when Ben explicitly approves:** `git switch main && git merge --ff-only development && git push`, then switch back to `development`. Fast-forward only, so `main` never gets commits that `development` lacks and nothing ever needs merging back.
 - Urgent live fix: commit it to `development` and release. Only if `development` holds unapproved work, branch the fix off `main`, release it, then merge `main` into `development`.
-- Don't open pull requests unless Ben asks, because Netlify may build a Deploy Preview for each PR update.
+- Don't open pull requests unless Ben asks.
 
 ## Principles
 - **Content lives in data files, not components.** All copy, credits, press, photo lists and captions go in `src/data/` so Ben can edit text without touching Vue code. This file mirrors that content; when they disagree, `src/data/` is what the site shows.
@@ -32,7 +32,7 @@ Stack: Vue 3 + vue-router, prerendered with vite-ssg (one static HTML file per p
 5. **About** — long bio, then the first sentence of Mary Bowers’s quote (cut after "…clever and cunning Tranio…") with the accent left rule, then Resume/Contact buttons. Headshot alongside.
 6. **Resume** — web version with headshot, vitals and a Downloads block (`#downloads`): headshot JPG, plus the PDF (`public/ben-schulzke-resume.pdf`) once that file exists.
 7. **404** — full-bleed stage photo (`notFoundPhoto` in `src/data/site.ts`, credited "Photo: Jack Wade") behind "This page has exited, pursued." and a link home.
-8. **Contact** — email ben@benschulzke.com as a mailto link (also in the footer on every page), a Netlify Forms contact form, and an agent block (hidden while empty).
+8. **Contact** — email ben@benschulzke.com as a mailto link (also in the footer on every page), the only contact method (no form), and an agent block (hidden while empty).
 
 ## Content
 
