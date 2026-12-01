@@ -4,6 +4,12 @@ Vue SPA portfolio for a stage actor specializing in Shakespeare and classical wo
 
 Stack: Vue 3 + vue-router, prerendered with vite-ssg (one static HTML file per page), deployed on Netlify (`netlify.toml`). See README.md for commands.
 
+## Git workflow
+- **Never commit directly to `main`.** Every push to `main` (GitHub) triggers a Netlify production build, and builds use up Netlify credits.
+- Do all work on a feature branch (e.g. `feature/<topic>`, `fix/<topic>`), batching related changes there. Commit to the branch as often as useful.
+- Merge into `main` and push only after Ben explicitly approves, so each approved batch deploys in one build.
+- Don't open pull requests unless Ben asks, because Netlify may build a Deploy Preview for each PR update.
+
 ## Principles
 - **Content lives in data files, not components.** All copy, credits, press, photo lists and captions go in `src/data/` so Ben can edit text without touching Vue code. This file mirrors that content; when they disagree, `src/data/` is what the site shows.
 - **Photos lead the design.** Restrained, classical-but-modern aesthetic; let production photography carry the visual weight. No musical-theatre styling or language anywhere.
