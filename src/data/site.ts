@@ -36,8 +36,23 @@ export const site = {
   metaDescription:
     "Ben Schulzke is a Carson City–based actor specializing in Shakespeare and classical work, with recent credits including the title role in Hamlet and Tranio in The Taming of the Shrew with Shakespeare Coeur d'Alene.",
 
-  /** Photo used for link previews (Facebook, iMessage, Slack, etc.). */
-  socialImage: 'hamlet/disgusted',
+  /**
+   * The site's public address, with no trailing slash. Used for canonical
+   * links, link-preview images (which must be absolute URLs) and the sitemap.
+   * Change it here if the domain changes.
+   */
+  siteUrl: 'https://benschulzke.com',
+
+  /**
+   * Link-preview image (Facebook, iMessage, Slack, LinkedIn, etc.), used on
+   * every page. Regenerate it with `npm run og`.
+   */
+  ogImage: {
+    path: '/og-image.jpg',
+    width: 1200,
+    height: 630,
+    alt: 'Ben Schulzke as Hamlet',
+  },
 
   resumePdf: '/ben-schulzke-resume.pdf',
 }

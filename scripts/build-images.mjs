@@ -10,7 +10,6 @@
 //
 // For each original this writes, per size in SIZES (long edge, px):
 //   <name>-<size>.webp and <name>-<size>.jpg
-// plus <name>-og.jpg (1200x630 crop for social sharing previews),
 // and records every photo's dimensions in src/assets/photos/manifest.json.
 //
 // All metadata (EXIF, including any GPS location) is stripped from outputs.
@@ -25,7 +24,6 @@ const SRC_DIR = path.join(ROOT, 'photos-originals')
 const OUT_DIR = path.join(ROOT, 'src', 'assets', 'photos')
 const MANIFEST = path.join(OUT_DIR, 'manifest.json')
 const SIZES = [800, 1200, 2000]
-const OG = { width: 1200, height: 630 }
 const force = process.argv.includes('--force')
 
 const isImage = (f) => /\.(jpe?g|png|tiff?|webp|heic)$/i.test(f)
@@ -69,8 +67,9 @@ async function main() {
     const outDir = path.join(OUT_DIR, show)
     await mkdir(outDir, { recursive: true })
 
-    const ogPath = path.join(outDir, `${name}-og.jpg`)
-    const upToDate = !force && manifest[id] && (await mtime(ogPath)) >= (await mtime(srcPath))
+    // Up to date if the last file written for this photo is newer than the original.
+    const lastOut = path.join(outDir, `${name}-${SIZES[SIZES.length - 1]}.jpg`)
+    const upToDate = !force && manifest[id] && (await mtime(lastOut)) >= (await mtime(srcPath))
     if (upToDate) continue
 
     // .rotate() applies EXIF orientation before metadata is stripped.
@@ -91,11 +90,6 @@ async function main() {
       await resized.clone().jpeg({ quality: 82, mozjpeg: true, progressive: true }).toFile(jpg)
       sizes.push({ size, width: info.width, height: info.height })
     }
-    await base
-      .clone()
-      .resize({ ...OG, fit: 'cover', position: 'attention' })
-      .jpeg({ quality: 82, mozjpeg: true })
-      .toFile(ogPath)
 
     manifest[id] = { width, height, sizes }
     built++

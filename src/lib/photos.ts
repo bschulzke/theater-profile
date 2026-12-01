@@ -28,8 +28,6 @@ export interface ResolvedPhoto {
   fallback: string
   /** Largest available JPEG (lightbox). */
   large: string
-  /** 1200×630 crop for Open Graph. */
-  og: string
 }
 
 export function resolvePhoto(id: string): ResolvedPhoto {
@@ -47,6 +45,5 @@ export function resolvePhoto(id: string): ResolvedPhoto {
     jpgSrcset: set('jpg'),
     fallback: url(id, `${mid}.jpg`),
     large: url(id, `${max}.webp`),
-    og: url(id, 'og.jpg'),
   }
 }

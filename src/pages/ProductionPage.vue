@@ -28,7 +28,6 @@ if (production) {
         ? `${production.title} (title role)`
         : `${production.role}, ${production.title}`,
     description: production.metaDescription,
-    image: hero?.src,
   })
 }
 

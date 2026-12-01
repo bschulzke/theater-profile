@@ -8,9 +8,9 @@ import vue from '@vitejs/plugin-vue'
 import vueDevTools from 'vite-plugin-vue-devtools'
 
 import { productions } from './src/data/productions.ts'
+import { site } from './src/data/site.ts'
 
-// Netlify sets URL to the site's primary domain during builds.
-const SITE_URL = (process.env.URL ?? 'http://localhost:4173').replace(/\/$/, '')
+const SITE_URL = site.siteUrl.replace(/\/$/, '')
 const HAS_RESUME_PDF = existsSync('public/ben-schulzke-resume.pdf')
 
 let renderedRoutes: string[] = []
@@ -24,7 +24,6 @@ export default defineConfig({
     },
   },
   define: {
-    __SITE_URL__: JSON.stringify(SITE_URL),
     __HAS_RESUME_PDF__: JSON.stringify(HAS_RESUME_PDF),
   },
   ssgOptions: {
