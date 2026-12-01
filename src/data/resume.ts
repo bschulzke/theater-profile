@@ -20,7 +20,7 @@ export const theatre = [
     production: 'Hamlet',
     company: "Shakespeare Coeur d'Alene",
     year: 2025,
-    director: 'Mary T. Bowers',
+    director: 'Mary Bowers',
     slug: 'hamlet',
   },
   {

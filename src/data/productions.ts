@@ -93,12 +93,6 @@ export const productions: Production[] = [
         credit: SHREW_CREDIT,
         focus: '50% 35%',
       },
-      {
-        src: 'shrew/cast',
-        alt: 'Cast members in Western costume: a man in a top hat and red vest holds a startled young woman in a white dress while three others look on.',
-        credit: SHREW_CREDIT,
-        focus: '45% 40%',
-      },
     ],
   },
 ]

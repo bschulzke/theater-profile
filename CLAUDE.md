@@ -45,7 +45,7 @@ Ben Schulzke is a Carson City–based actor specializing in Shakespeare and clas
 | Role | Production | Company | Year | Director |
 |---|---|---|---|---|
 | Tranio | The Taming of the Shrew | Shakespeare Coeur d'Alene | 2026 | Mary Bowers |
-| Hamlet | Hamlet | Shakespeare Coeur d'Alene | 2025 | Mary T. Bowers |
+| Hamlet | Hamlet | Shakespeare Coeur d'Alene | 2025 | Mary Bowers |
 | The Body Double | One for the Pot | Hale Centre Theatre | 2022 | — |
 
 **Film / Television**
@@ -82,7 +82,7 @@ Ben Schulzke is a Carson City–based actor specializing in Shakespeare and clas
 
 ### Productions — `src/data/productions.ts`
 - **Hamlet** (2025): "A modern-dress adaptation, with Shakespeare's text unchanged." Six photos (disgusted close-up [featured], shouting at Gertrude, "What a piece of work is a man", standing, huddle, prayer scene), all credited "Photo: Jack Wade" (stills from his production video).
-- **The Taming of the Shrew** (2026), billed as "The Tamin’ of the Shrew"; Kroc Center, Coeur d'Alene · March 2026: "Set in the Old West, with cowboy boots, fringe and Southern accents." Three photos (Tranio [featured], Tranio and Lucentio, cast), credited "Photo: Jack Wade".
+- **The Taming of the Shrew** (2026), billed as "The Tamin’ of the Shrew"; Kroc Center, Coeur d'Alene · March 2026: "Set in the Old West, with cowboy boots, fringe and Southern accents." Two photos (Tranio [featured], Tranio and Lucentio), credited "Photo: Jack Wade".
 
 ### Headshot
 `photos-originals/headshot.JPG` → photo id `headshot/main`, credited "Photo: Kiana Bates". Used on the homepage (below the hero), About and Resume, and as the download on the Resume page.
