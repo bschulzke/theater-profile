@@ -4,6 +4,9 @@
 
 [build.environment]
   NODE_VERSION = "24"
+  # The build runs the type-checker and the prerender in parallel; give Node
+  # enough memory for both.
+  NODE_OPTIONS = "--max-old-space-size=4096"
 
 # Hashed build assets never change, so let browsers cache them for a year.
 [[headers]]
