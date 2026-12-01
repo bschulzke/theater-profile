@@ -4,7 +4,7 @@
 // run `npm run images`, then add an entry below with src '<show>/<name>'.
 // Every photo needs alt text and a photographer credit.
 
-import type { EarlierWork, Production } from './types'
+import type { CreditGroup, Production } from './types'
 
 // Same credit The Inlander used for these photos.
 const HAMLET_CREDIT = 'Jack Wade'
@@ -18,8 +18,10 @@ export const productions: Production[] = [
     company: "Shakespeare Coeur d'Alene",
     year: 2025,
     director: 'Mary Bowers',
-    summary: "Title role in a modern-dress Hamlet with Shakespeare's text unchanged.",
-    concept: ["A modern-dress adaptation, with Shakespeare's text unchanged."],
+    // Play titles in `summary` (the production's title, with or without a
+    // leading "The") are italicized automatically on the production cards.
+    summary: 'Title role in a modern-dress Hamlet with Shakespeare’s text unchanged.',
+    concept: ['A modern-dress adaptation, with Shakespeare’s text unchanged.'],
     metaDescription:
       "Ben Schulzke as Hamlet in Shakespeare Coeur d'Alene's modern-dress Hamlet (2025): production photos, press and credits.",
     photos: [
@@ -97,13 +99,27 @@ export const productions: Production[] = [
   },
 ]
 
-/** High school work, listed under "Earlier Work" (no detail pages). */
-export const earlierWork: EarlierWork[] = [
-  { role: 'John Proctor', title: 'The Crucible', year: 2017 },
-  { role: 'Puck', title: 'A Midsummer Night’s Dream', year: 2016 },
-  { role: 'Everyman', title: 'Everyman', year: 2015 },
+/** High school credits; also the resume's "Educational Theatre" section. */
+export const educationalTheatre: CreditGroup = {
+  company: 'Pleasant Grove High School',
+  credits: [
+    { role: 'John Proctor', title: 'The Crucible', year: 2017 },
+    { role: 'Puck', title: 'A Midsummer Night’s Dream', year: 2016 },
+    { role: 'Everyman', title: 'Everyman', year: 2015 },
+  ],
+}
+
+/**
+ * Stage credits without a production page, listed under "Other Stage Credits"
+ * on the Productions page, grouped by company. Adult credits first.
+ */
+export const otherStageCredits: CreditGroup[] = [
+  {
+    company: 'Hale Centre Theatre, Sandy, UT',
+    credits: [{ role: 'The Body Double', title: 'One for the Pot', year: 2022 }],
+  },
+  educationalTheatre,
 ]
-export const earlierWorkNote = 'Pleasant Grove High School'
 
 export function getProduction(slug: string) {
   return productions.find((p) => p.slug === slug)

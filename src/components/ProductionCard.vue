@@ -1,6 +1,7 @@
 <script setup lang="ts">
 import { computed } from 'vue'
 import type { Production } from '@/data/types'
+import { italicize } from '@/lib/format'
 import ResponsivePhoto from './ResponsivePhoto.vue'
 import PhotoPlaceholder from './PhotoPlaceholder.vue'
 
@@ -8,6 +9,12 @@ const props = defineProps<{ production: Production; headingLevel?: 'h2' | 'h3' }
 const photo = computed(
   () => props.production.photos.find((p) => p.featured) ?? props.production.photos[0],
 )
+// Italicize the play's title in the summary, with or without a leading "The"
+// ("…a Western-set Taming of the Shrew").
+const summary = computed(() => {
+  const title = props.production.title
+  return italicize(props.production.summary, [title, title.replace(/^The /, '')])
+})
 </script>
 
 <template>
@@ -26,7 +33,12 @@ const photo = computed(
       </RouterLink>
     </component>
     <p class="meta">{{ production.role }} · {{ production.company }} · {{ production.year }}</p>
-    <p class="summary">{{ production.summary }}</p>
+    <p class="summary">
+      <template v-for="(run, i) in summary" :key="i">
+        <cite v-if="run.em">{{ run.text }}</cite>
+        <template v-else>{{ run.text }}</template>
+      </template>
+    </p>
   </article>
 </template>
 

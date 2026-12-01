@@ -1,5 +1,5 @@
 <script setup lang="ts">
-import { earlierWork, earlierWorkNote, productions } from '@/data/productions'
+import { otherStageCredits, productions } from '@/data/productions'
 import { usePageMeta } from '@/lib/seo'
 import ProductionCard from '@/components/ProductionCard.vue'
 
@@ -19,16 +19,19 @@ usePageMeta({
       </li>
     </ul>
 
-    <section class="section earlier" aria-labelledby="earlier-heading">
-      <h2 id="earlier-heading">Earlier Work</h2>
-      <p class="eyebrow">{{ earlierWorkNote }}</p>
-      <ul>
-        <li v-for="w in earlierWork" :key="w.title">
-          <span class="role">{{ w.role }}</span
-          >, <cite>{{ w.title }}</cite>
-          <span class="year">({{ w.year }})</span>
-        </li>
-      </ul>
+    <section class="section other" aria-labelledby="other-heading">
+      <h2 id="other-heading">Other Stage Credits</h2>
+      <div v-for="group in otherStageCredits" :key="group.company" class="group">
+        <h3 class="eyebrow">{{ group.company }}</h3>
+        <ul>
+          <li v-for="c in group.credits" :key="c.title">
+            <span class="role">{{ c.role }}</span
+            >, <cite>{{ c.title }}</cite
+            >{{ ' ' }}
+            <span class="year">({{ c.year }})</span>
+          </li>
+        </ul>
+      </div>
     </section>
   </div>
 </template>
@@ -42,20 +45,26 @@ usePageMeta({
   padding: 0;
   list-style: none;
 }
-.earlier {
+.other {
   border-top: 1px solid var(--rule);
   padding-top: 2rem;
 }
-.earlier h2 {
+.other h2 {
   font-size: 1.75rem;
   margin-bottom: 0.25rem;
 }
-.earlier ul {
+.group + .group {
+  margin-top: 1.25rem;
+}
+.group h3 {
+  margin: 0.75rem 0 0.1rem;
+}
+.other ul {
   margin: 0;
   padding: 0;
   list-style: none;
 }
-.earlier li {
+.other li {
   padding: 0.35rem 0;
 }
 .role {

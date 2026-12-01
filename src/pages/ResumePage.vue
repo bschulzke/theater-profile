@@ -1,7 +1,7 @@
 <script setup lang="ts">
 import { site } from '@/data/site'
 import { audio, awards, education, screen, theatre, training, vitals } from '@/data/resume'
-import { earlierWork, earlierWorkNote } from '@/data/productions'
+import { educationalTheatre } from '@/data/productions'
 import { usePageMeta } from '@/lib/seo'
 import { headshot } from '@/lib/headshot'
 import { resolvePhoto } from '@/lib/photos'
@@ -121,11 +121,11 @@ const mediaSections = [
 
     <section aria-labelledby="earlier-heading">
       <h2 id="earlier-heading">Educational Theatre</h2>
-      <p class="sub">{{ earlierWorkNote }}</p>
+      <p class="sub">{{ educationalTheatre.company }}</p>
       <ul class="plain">
-        <li v-for="w in earlierWork" :key="w.title">
-          <span class="role">{{ w.role }}</span
-          >, <cite>{{ w.title }}</cite> ({{ w.year }})
+        <li v-for="c in educationalTheatre.credits" :key="c.title">
+          <span class="role">{{ c.role }}</span
+          >, <cite>{{ c.title }}</cite> ({{ c.year }})
         </li>
       </ul>
     </section>

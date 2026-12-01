@@ -16,7 +16,7 @@ Stack: Vue 3 + vue-router, prerendered with vite-ssg (one static HTML file per p
 
 ## Site map
 1. **Home** — hero: Hamlet close-up with name, "Actor · Shakespeare & Classical", location line, strongest credit, the Spokesman-Review pull quote, and buttons to Productions, Resume, Contact. Directly below: headshot on the left; short bio, "More about Ben" (About) and "Download headshot & resume" (Resume page downloads) on the right, stacked on mobile. Then "Recent work" production cards.
-2. **Productions** — card per show linking to a detail page. Order: Hamlet, Taming of the Shrew, then a smaller "Earlier Work" section (high school shows).
+2. **Productions** — card per show linking to a detail page. Order: Hamlet, Taming of the Shrew, then a smaller "Other Stage Credits" section grouped by company, adult credits first: Hale Centre Theatre, Sandy, UT (The Body Double, *One for the Pot*, 2022), then Pleasant Grove High School (the three Educational Theatre credits). Data: `otherStageCredits` in `src/data/productions.ts`. Play titles in card summaries are italicized automatically.
    Detail page: role, company, year, venue, director, short concept note, photos (lightbox), press quotes, links to press coverage, photo credits.
 3. **Video** — embedded clips (YouTube/Vimeo unlisted). "Coming soon" cards until clips exist.
 4. **Press** — every published item, newest first (undated statements first): the Mary Bowers testimonial, the Shrew preview, the Inlander poll placement, the Hamlet review with its pull quotes.

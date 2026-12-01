@@ -105,8 +105,15 @@ export interface Production {
   metaDescription: string
 }
 
-export interface EarlierWork {
+/** A stage credit without its own production page. */
+export interface StageCredit {
   role: string
   title: string
   year: number
+}
+
+/** Stage credits at one company, listed under "Other Stage Credits". */
+export interface CreditGroup {
+  company: string
+  credits: StageCredit[]
 }
