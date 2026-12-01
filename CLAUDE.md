@@ -96,3 +96,4 @@ Ben Schulzke is a Carson City–based actor specializing in Shakespeare and clas
 - Photo metadata (src, alt text, caption, credit, featured flag, focus point; order = array order) lives in `src/data/productions.ts`.
 - Until real photos are in place, show neutral placeholders of the correct aspect ratio.
 - `npm run og` rebuilds `public/og-image.jpg`; `npm run favicons` rebuilds the favicons from `public/favicon.svg`.
+- The homepage hero photo fades into the background (CSS mask: right edge when the text is beside it, bottom edge when stacked), and the hero/header background `--hero-bg` in `src/styles/main.css` matches the photo’s black backdrop. The OG image does the same, sampling the backdrop color itself and printing it; if the hero photo changes, update `--hero-bg` to the printed value.

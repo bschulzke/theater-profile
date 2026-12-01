@@ -11,6 +11,10 @@
   --stage-2: #1a1816;
   --stage-ink: #f2ede6;
   --stage-muted: #b5ada2;
+  /* Homepage hero + header: matches the black backdrop at the hero photo's
+     edges (sampled from hamlet/disgusted: rgb 5,5,5). `npm run og` prints the
+     sampled value; update this if the hero photo changes. */
+  --hero-bg: #050505;
 
   --serif: 'Cormorant Garamond Variable', 'Cormorant Garamond', Garamond, Georgia, serif;
   --sans:

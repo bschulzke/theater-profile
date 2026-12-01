@@ -37,7 +37,8 @@ const links = [
   background: var(--paper);
 }
 .site-header.on-stage {
-  background: var(--stage);
+  /* Only on the homepage, directly above the hero photo. */
+  background: var(--hero-bg);
   color: var(--stage-ink);
   border-bottom-color: transparent;
 }

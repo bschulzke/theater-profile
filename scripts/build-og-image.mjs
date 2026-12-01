@@ -28,8 +28,9 @@ const W = 1200
 const H = 630
 const SQUARE = { left: (W - H) / 2, right: (W + H) / 2 } // 285..915
 
-// Site palette (src/styles/main.css).
-const STAGE = '#0f0e0d'
+// Site palette (src/styles/main.css). The background isn't fixed: it's sampled
+// from the photo's own backdrop (see sampleBackdrop) so the photo's edges blend
+// in. The homepage hero uses the same value, --hero-bg.
 const STAGE_INK = '#f2ede6'
 const STAGE_MUTED = '#b5ada2'
 
@@ -37,11 +38,14 @@ const STAGE_MUTED = '#b5ada2'
 // Tuned for hamlet/disgusted: in the source, the face (ear to beard edge) spans
 // roughly 31%–61% of the width and the hair reaches the top edge. The photo is
 // scaled so the face fits in the left part of the central square, pinned to the
-// top, and its bottom/right edges fade into the stage color.
+// top, and its right and bottom edges fade out (alpha mask) into the background.
 const PHOTO = {
   height: 567, // rendered height (width follows the source aspect)
   faceLeft: 0.3125, // face's left edge as a fraction of the source width
+  faceRight: 0.62, // face/beard's right edge, as a fraction of the source width
+  faceBottom: 0.86, // bottom of the beard, as a fraction of the source height
   faceLeftAt: SQUARE.left + 12, // where that edge lands on the canvas
+  fadeWidth: 150, // px over which the right edge fades out
 }
 
 // --- Text column ---------------------------------------------------------------
@@ -78,6 +82,28 @@ function fitSize(font, text, max, width, tracking = 0) {
   return Math.min(max, Math.floor((max * width) / measure(font, text, max, tracking)))
 }
 
+/**
+ * Average colour of the photo's backdrop: a thin strip down its right edge,
+ * which is plain black stage in the hero photo. Returns '#rrggbb'.
+ */
+async function sampleBackdrop(input) {
+  const { data, info } = await sharp(input)
+    .resize({ width: 400 })
+    .raw()
+    .toBuffer({ resolveWithObject: true })
+  const strip = Math.max(2, Math.round(info.width * 0.02))
+  const sum = [0, 0, 0]
+  let n = 0
+  for (let y = 0; y < info.height; y++) {
+    for (let x = info.width - strip; x < info.width; x++) {
+      const i = (y * info.width + x) * info.channels
+      for (let c = 0; c < 3; c++) sum[c] += data[i + c]
+      n++
+    }
+  }
+  return '#' + sum.map((v) => Math.round(v / n).toString(16).padStart(2, '0')).join('')
+}
+
 function idFor(file) {
   const slug = (s) =>
     s
@@ -104,11 +130,36 @@ async function main() {
   const photoW = Math.round((meta.width / meta.height) * PHOTO.height)
   const photoX = Math.round(PHOTO.faceLeftAt - PHOTO.faceLeft * photoW)
   const photo = await src.resize({ height: PHOTO.height }).toBuffer()
+  const STAGE = await sampleBackdrop(photo)
   // Crop to the part that lands on the canvas.
   const visibleLeft = Math.max(0, -photoX)
   const visibleW = Math.min(photoW - visibleLeft, W - Math.max(0, photoX))
-  const photoCrop = await sharp(photo)
-    .extract({ left: visibleLeft, top: 0, width: visibleW, height: PHOTO.height })
+  // Alpha mask: opaque over the face, fading out along the right edge (toward
+  // the text) and the bottom edge. Coordinates are local to the cropped photo.
+  const fadeRightFrom = Math.round(photoX + PHOTO.faceRight * photoW) - Math.max(0, photoX)
+  const fadeBottomFrom = Math.round(PHOTO.faceBottom * PHOTO.height)
+  const mask = `
+<svg xmlns="http://www.w3.org/2000/svg" width="${visibleW}" height="${PHOTO.height}">
+  <defs>
+    <linearGradient id="r" gradientUnits="userSpaceOnUse" x1="${fadeRightFrom}" x2="${fadeRightFrom + PHOTO.fadeWidth}" y1="0" y2="0">
+      <stop offset="0" stop-color="#fff" stop-opacity="1"/><stop offset="1" stop-color="#fff" stop-opacity="0"/>
+    </linearGradient>
+    <linearGradient id="b" gradientUnits="userSpaceOnUse" x1="0" x2="0" y1="${fadeBottomFrom}" y2="${PHOTO.height}">
+      <stop offset="0" stop-color="#fff"/><stop offset="1" stop-color="#000"/>
+    </linearGradient>
+    <mask id="m"><rect width="100%" height="100%" fill="url(#b)"/></mask>
+  </defs>
+  <rect width="100%" height="100%" fill="url(#r)" mask="url(#m)"/>
+</svg>`
+  const photoCrop = await sharp(
+    await sharp(photo)
+      .extract({ left: visibleLeft, top: 0, width: visibleW, height: PHOTO.height })
+      .ensureAlpha()
+      .png()
+      .toBuffer(),
+  )
+    .composite([{ input: Buffer.from(mask), blend: 'dest-in' }])
+    .png()
     .toBuffer()
 
   // Text. The column is narrow (it has to stay inside the central square), so
@@ -182,24 +233,9 @@ async function main() {
   const creditText = `Photo: ${hero.credit}`
   const credit = textPath(sans, creditText, 13, SQUARE.left + 12, H - 22, 0.02)
 
-  // Fades so the photo melts into the stage color: behind the text (like the
-  // homepage hero's gradient) and along the bottom edge.
+  // Text and credit (the photo's edges are already faded by its alpha mask).
   const overlay = `
 <svg xmlns="http://www.w3.org/2000/svg" width="${W}" height="${H}">
-  <defs>
-    <linearGradient id="right" x1="0" x2="1" y1="0" y2="0">
-      <stop offset="0" stop-color="${STAGE}" stop-opacity="0"/>
-      <stop offset="1" stop-color="${STAGE}" stop-opacity="0.9"/>
-    </linearGradient>
-    <linearGradient id="bottom" x1="0" x2="0" y1="0" y2="1">
-      <stop offset="0" stop-color="${STAGE}" stop-opacity="0"/>
-      <stop offset="1" stop-color="${STAGE}" stop-opacity="1"/>
-    </linearGradient>
-  </defs>
-  <rect x="${TEXT.left - 120}" y="0" width="160" height="${H}" fill="url(#right)"/>
-  <rect x="${TEXT.left + 40}" y="0" width="${W}" height="${H}" fill="${STAGE}" fill-opacity="0.9"/>
-  <rect x="0" y="${PHOTO.height - 140}" width="${W}" height="141" fill="url(#bottom)"/>
-  <rect x="0" y="${PHOTO.height}" width="${W}" height="${H - PHOTO.height}" fill="${STAGE}"/>
   <path fill="${STAGE_INK}" d="${name.d}"/>
   <path fill="${STAGE_INK}" d="${tag.d}"/>
   <path fill="${STAGE_MUTED}" fill-opacity="0.85" d="${credit.d}"/>
@@ -219,7 +255,8 @@ async function main() {
   console.log(
     `✓ public/og-image.jpg (${W}x${H}, ${(jpg.length / 1024).toFixed(0)} KB) — ` +
       `name ${nameFit.size}px × ${nameFit.lines.length} line(s), ` +
-      `tagline ${tagFit.size}px × ${tagFit.lines.length} line(s)`,
+      `tagline ${tagFit.size}px × ${tagFit.lines.length} line(s), ` +
+      `background ${STAGE} (keep --hero-bg in src/styles/main.css in sync)`,
   )
 }
 

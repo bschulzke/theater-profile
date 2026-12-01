@@ -80,11 +80,20 @@ const review = pressFor(hamlet.slug).find((p) => p.kind === 'review')
 <style scoped>
 .hero {
   position: relative;
-  background: var(--stage);
+  background: var(--hero-bg);
   color: var(--stage-ink);
 }
 .hero-photo :deep(.frame) {
   max-height: 88vh;
+  background: transparent; /* let the faded edges show the hero background */
+}
+/* Fade the photo into the hero background where it meets it, so no seam
+   shows. Masked on the <img> only, so the credit overlay stays solid.
+   Stacked layout: the text sits below the photo, so fade the bottom edge.
+   The face and beard end at ~85% of the height, so they stay fully opaque. */
+.hero-photo :deep(img) {
+  -webkit-mask-image: linear-gradient(to bottom, #000 86%, transparent);
+  mask-image: linear-gradient(to bottom, #000 86%, transparent);
 }
 .hero-text {
   padding: 2rem var(--gutter) 3rem;
@@ -133,7 +142,19 @@ h1 {
     flex-direction: column;
     justify-content: center;
     padding: 3rem var(--gutter) 3rem 2rem;
-    background: linear-gradient(to right, transparent, rgb(15 14 13 / 0.75) 25%);
+    background: linear-gradient(
+      to right,
+      transparent,
+      color-mix(in srgb, var(--hero-bg) 75%, transparent) 25%
+    );
+  }
+  /* Side-by-side layout: the text is on the right, so fade the right edge.
+     The face spans ~24–62% of the photo's width, so the fade starts at 65%.
+     The bottom edge meets the page below, not the hero background, so it
+     isn't faded here. */
+  .hero-photo :deep(img) {
+    -webkit-mask-image: linear-gradient(to right, #000 65%, transparent);
+    mask-image: linear-gradient(to right, #000 65%, transparent);
   }
 }
 
