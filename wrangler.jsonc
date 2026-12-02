@@ -3,6 +3,8 @@
 {
   "name": "benschulzke",
   "compatibility_date": "2026-12-01",
+  // Serve only on the custom domain (benschulzke.com), not on *.workers.dev.
+  "workers_dev": false,
   "assets": {
     "directory": "./dist",
     // Unknown URLs get dist/404.html, with a 404 status.
