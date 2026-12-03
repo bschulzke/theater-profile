@@ -1,6 +1,6 @@
 # Ben Schulzke — Actor Portfolio Site
 
-Vue SPA portfolio for a stage actor specializing in Shakespeare and classical work (also open to any straight play; NOT musicals). Primary audience: artistic directors and casting people at regional/classical theatres (e.g. Lake Tahoe-area Shakespeare companies). They spend under a minute on the site, so the homepage must instantly show: face, name, type of work, strongest credit, contact.
+Vue SPA portfolio for a stage actor specializing in Shakespeare and classical work (also open to any straight play; NOT musicals). Primary audience: artistic directors and casting people at regional and classical theatres. The homepage must instantly show: face, name, type of work, strongest credit, contact.
 
 Stack: Vue 3 + vue-router, prerendered with vite-ssg (one static HTML file per page), deployed as a static-assets Cloudflare Worker (`wrangler.jsonc`, `public/_headers`; settings in README.md). See README.md for commands.
 
@@ -19,7 +19,7 @@ Stack: Vue 3 + vue-router, prerendered with vite-ssg (one static HTML file per p
 - **Every photo shows a photographer credit**, rendered as "Photo: <name>". `credit` is a required field on every photo in `src/data/productions.ts`; the headshot's credit is `headshotCredit` in `src/data/site.ts`, and the headshot is hidden if that is empty. Never display a photo without a credit.
 - **Press quotes are verbatim and attributed.** Reviews: critic, publication, date, link. Statements (e.g. from a director): person, title, organization. Never edit a quote's wording; the only allowed change is typographic apostrophes and quotes (’ “ ”), used consistently in all quote text. Shorter versions are `excerpts` cut automatically from the stored text (whole sentences, or cut after a phrase and marked with …), never retyped. Never present shared praise as solo praise: shared quotes carry a `context` label.
 - **Curly quotes and apostrophes everywhere** (’ “ ”) in anything the site shows: copy, names (Shakespeare Coeur d’Alene), quotes, alt text, page titles and meta descriptions. Straight ' and " belong only in code.
-- **Discoverable by name search.** Directors will Google "Ben Schulzke actor". Every page ships real prerendered HTML with its own `<title>`, meta description, canonical link and Open Graph tags; `sitemap.xml` and `robots.txt` are generated at build.
+- **Discoverable by name search** (e.g. "Ben Schulzke actor"). Every page ships real prerendered HTML with its own `<title>`, meta description, canonical link and Open Graph tags; `sitemap.xml` and `robots.txt` are generated at build.
 - **Link previews:** every page uses `public/og-image.jpg` (1200×630, built by `npm run og`) with og:image:alt "Ben Schulzke as Hamlet" and the short bio as og:description. The site's base URL is one value, `siteUrl` in `src/data/site.ts` (currently `https://benschulzke.com`).
 - Accessible (alt text on every image, keyboard nav, good contrast) and fast (responsive, lazy-loaded, WebP images).
 
@@ -82,10 +82,10 @@ Ben Schulzke is a Carson City–based actor specializing in Shakespeare and clas
   2. “As Hamlet, Ophelia and Laertes, Schulzke, Simpson and Kittilstved, respectively, really blew me away.” — shared; context "On the three leads"; Hamlet page.
   3. “Seeing him and Schulzke battle it out, literally, in the final moments of the show was a real nail-biter.” — shared; context "On the final duel with Laertes (Kittilstved)"; Hamlet page.
   4. “It’s dark, but with lots of humor and sword-fighting, it’s wildly entertaining.” — production-level; context "On the production"; Hamlet page.
-- **Inlander Best of the Inland Northwest 2026 (readers’ poll)** — Hamlet: 2nd place, Best Local Theater Production. Verified by Ben. Dated "2026"; exact date and results link optional.
+- **Inlander Best of the Inland Northwest 2026 (readers’ poll)** — Hamlet: 2nd place, Best Local Theater Production. Dated "2026"; exact date and results link optional.
 - **Shrew preview** (a preview, not a review) — Azaria Podplesky, The Spokesman-Review, Mar 12, 2026.
   https://www.spokesman.com/stories/2026/mar/12/shakespeare-coeur-dalene-puts-a-little-twang-on-th
-- **Director testimonial on Tranio** (approved for use; no publication, URL or date) — Mary Bowers, Artistic Director, Shakespeare Coeur d’Alene:
+- **Director testimonial on Tranio** (no publication, URL or date) — Mary Bowers, Artistic Director, Shakespeare Coeur d’Alene:
   “After his brilliant performance of a broken and raging Hamlet, Ben switched gears completely to play the clever and cunning Tranio in our Wild West The Tamin’ of the Shrew. He brought so much to the role with wonderful comedic timing and effortless charm. He has great instincts and was up for trying almost anything to get his character just right.”
   Full text on the Press page; sentences 2–3 on the Shrew page; sentence 1 cut after "clever and cunning Tranio…" on the About page.
 
@@ -97,8 +97,8 @@ Ben Schulzke is a Carson City–based actor specializing in Shakespeare and clas
 `photos-originals/headshot.JPG` → photo id `headshot/main`, credited "Photo: Kiana Bates". Used on the homepage (below the hero), About and Resume, and as the download on the Resume page.
 
 ### Video — `src/data/video.ts`
-- Hamlet "To be, or not to be" from the production recording — pending permission. "Coming soon" card until then.
-- Self-taped contemporary monologue — TODO(Ben).
+- Hamlet "To be, or not to be" from the production recording. "Coming soon" card until it is added.
+- Self-taped contemporary monologue. "Coming soon" card until it is added.
 
 ## Images
 - Originals go in `photos-originals/` (git-ignored). Never commit originals.
