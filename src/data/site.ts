@@ -65,4 +65,6 @@ export const site = {
     credit: 'Jack Wade',
     focus: '52% 45%',
   } as Photo,
+
+  devPortfolioUrl: 'https://dev.benschulzke.com/'
 }

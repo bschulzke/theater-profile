@@ -12,6 +12,7 @@ import { site } from '@/data/site'
       <div class="contact">
         <a v-if="site.email" :href="`mailto:${site.email}`">{{ site.email }}</a>
         <RouterLink to="/contact">Get in touch</RouterLink>
+        <a :href="site.devPortfolioUrl">Software Development</a>
       </div>
     </div>
   </footer>
